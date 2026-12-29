@@ -8,7 +8,8 @@
   <link rel="icon" href="/favicon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="brand.css?v=3">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="brand.css?v=4">
 </head>
 <body>
 
@@ -147,5 +148,33 @@
   </footer>
 
   <script src="starfield.js?v=1"></script>
+  <script>
+    // Staggered entrance: each item rises in as it scrolls into view.
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll(
+        '.hero > *, .block > *, .stat, .video-item, .card, .steps > li'
+      ));
+      els.forEach(function (el) {
+        el.classList.add('reveal');
+        var siblings = Array.prototype.slice.call(el.parentElement.children);
+        var i = Math.min(siblings.indexOf(el), 6);
+        el.style.setProperty('--d', (i * 0.09).toFixed(2) + 's');
+      });
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
