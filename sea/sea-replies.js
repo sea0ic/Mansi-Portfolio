@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=2";
+import { profile } from "./profile.js?v=3";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -118,7 +118,7 @@ const rules = [
     intent: "skills",
     test: (q) => /\b(skills?|strengths?|good at|expertise|stack|tools|capabilit\w*|speciali\w*)\b/.test(q),
     reply: () => ({
-      paragraphs: ["The short version is: AI prototyping, clear technical communication, and making opportunities easier to act on."],
+      paragraphs: ["The short version is: AI development and technical projects come first, alongside making opportunities easier to act on."],
       list: profile.strengths,
       links: [L.techProjects],
     }),

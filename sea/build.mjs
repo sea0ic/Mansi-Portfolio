@@ -33,6 +33,8 @@ console.log("✓ compiled profile.ts -> profile.js");
 // 2. Privacy scan of the source of truth
 if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(tsSource)) fail("profile.ts contains an email address");
 if (/\+?\d[\d\s().-]{8,}\d/.test(tsSource)) fail("profile.ts contains something that looks like a phone number");
+if (/technical[- ]writ/i.test(tsSource.replace(/^\s*(\/\*|\*).*$/gm, "")))
+  fail("profile.ts mentions technical writing (Mansi has not worked as a technical writer)");
 
 // 3. Reply checks
 const { profile } = await import("./profile.js?" + Date.now());
@@ -74,7 +76,7 @@ for (const q of profile.suggestedQuestions) {
   if (!(q in expected)) fail(`suggested question has no expected intent: ${q}`);
 }
 
-const banned = [/\bi am mansi\b/i, /\bi'm mansi\b/i, /\bbestie\b/i, /@[a-z0-9-]+\.[a-z]/i];
+const banned = [/technical[- ]writ/i, /\bi am mansi\b/i, /\bi'm mansi\b/i, /\bbestie\b/i, /@[a-z0-9-]+\.[a-z]/i];
 const emoji = /\p{Extended_Pictographic}/u;
 
 for (const [q, intent] of Object.entries(expected)) {

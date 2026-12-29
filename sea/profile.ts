@@ -3,7 +3,8 @@
  *
  * This is the single source of truth for SEA, Mansi's portfolio assistant.
  * It was written from the approved SEA-profile.md and holds public-facing
- * professional context only.
+ * professional context only. Updated in December 2026 at Mansi's request: she has
+ * not worked as a technical writer; AI and her tech projects are the focus.
  *
  * Do NOT add: private contact details (email, phone), home/location details,
  * credentials, client information, pricing, availability, or anything not
@@ -84,11 +85,11 @@ export const profile: SeaProfile = {
     name: "Mansi Bhavsar",
     assistantName: "SEA",
     widgetTitle: "SEA — Mansi’s portfolio assistant",
-    headline: "AI Developer, Technical Writer & Opportunity Content Creator",
+    headline: "AI Developer & Educational, Opportunity-Focused Content Creator",
   },
 
   bio:
-    "Mansi is an AI developer and technical writer who enjoys turning useful technology into clear, practical experiences. Her work sits at the intersection of AI development, technical communication, and student-focused opportunity content. She builds approachable projects, explains complex ideas in plain language, and cares about helping people find paths that can genuinely move them forward.",
+    "Mansi is an AI developer who enjoys turning useful technology into clear, practical experiences. Her main focus is AI development and her technical projects, alongside educational, opportunity-focused content for students. She builds approachable projects, explains ideas in plain language, and cares about helping people find paths that can genuinely move them forward.",
 
   workingStyle: [
     "Practical and user-focused",
@@ -98,7 +99,7 @@ export const profile: SeaProfile = {
   ],
 
   highlights: [
-    "Works as an AI developer intern and has hands-on technical-writing experience.",
+    "Works as an AI developer intern.",
     "Creates student-focused content about scholarships, opportunities, and volunteering.",
     "Earned a fully funded scholarship after sustained effort and shares opportunity-focused insights with her audience.",
     "Builds portfolio and web experiences that make her work easy to explore.",
@@ -106,8 +107,7 @@ export const profile: SeaProfile = {
 
   strengths: [
     "AI development and prototyping",
-    "Technical writing and documentation",
-    "Portfolio and web-project building",
+    "Building technical and web projects",
     "Explaining technical ideas clearly",
     "Content strategy for student opportunities",
     "Researching and communicating scholarship and volunteering opportunities",
@@ -142,12 +142,12 @@ export const profile: SeaProfile = {
     whatDoesMansiDo: {
       question: "What does Mansi do?",
       answer:
-        "Mansi works across AI development, technical writing, and opportunity-focused content. She likes building useful things and making complex information easier to act on.",
+        "Mansi works in tech, with AI development and her technical projects as her main focus. She also creates educational, opportunity-focused content for students.",
     },
     strengths: {
       question: "What are Mansi's strengths?",
       answer:
-        "Her strengths include AI prototyping, clear technical communication, web-project building, and translating opportunities or technical concepts into practical guidance.",
+        "Her strengths include AI development and prototyping, building technical and web projects, and turning opportunities into practical guidance for students.",
     },
     projects: {
       question: "Where can I see her projects?",
@@ -205,7 +205,7 @@ export const profile: SeaProfile = {
     unknown:
       "I don't have a reliable answer for that, and I don't want to make one up <3 The relevant portfolio section or contact route is the best next step.",
     recruiter:
-      "The short version is: Mansi combines AI development with strong technical communication. The Projects section is the best place to see the work itself.",
+      "The short version is: Mansi's focus is AI development and hands-on technical projects. The Projects section is the best place to see the work itself.",
     collaboration:
       "That could be worth exploring ;) Please use the portfolio's contact route and include your idea, timeline, and what you need help with.",
   },
