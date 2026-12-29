@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=16";
+import { profile } from "./profile.js?v=17";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -19,6 +19,26 @@ const youtube = {
 
 // Ordered: the first matching rule wins. Privacy and identity guards come
 // first so they can never be overridden by a topic match.
+// Keywords that name one specific project. A question about one project
+// gets only that project, not the whole list.
+const COMMUNITY_KEYS = {
+  "Sonderia": /\bsonderia\b/,
+  "Lions Club Initiatives": /\blions?\b/,
+  "Speaker & Panelist": /\b(speakers?|speaking|panel\w*)\b/,
+  "Volunteering for education": /\bvolunteer\w*\b/,
+  "Conferences & Forums": /\b(conferences?|forums?)\b/,
+  "Cultural Immersion Programs": /\b(cultural|immersion)\b/,
+};
+const TECH_KEYS = {
+  "BuyerShield AI for IndiaMart": /\b(buyershield|indiamart)\b/,
+  "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?": /\buniqlo\b/,
+  "DineFlow DBMS": /\bdine ?flow\b/,
+};
+
+function matchProjects(q, projects, keys) {
+  return projects.filter((p) => keys[p.title]?.test(q));
+}
+
 const rules = [
   {
     intent: "personal-data",
@@ -182,11 +202,24 @@ const rules = [
       const short = q.split(" ").length <= 2;
       return (term && (work || direct || short)) || direct;
     },
-    reply: () => ({
-      paragraphs: ["She has worked on several community and social projects, including:"],
-      list: profile.communityProjects.map((p) => `${p.title}: ${p.summary}`),
-      links: [L.communityProjectsPage],
-    }),
+    reply: (q = "") => {
+      const matched = matchProjects(q, profile.communityProjects, COMMUNITY_KEYS);
+      if (matched.length === 1) {
+        const p = matched[0];
+        return {
+          paragraphs: [`${p.title}: ${p.summary}.`],
+          links: [{ label: p.title, href: "/" + p.page, external: false }],
+        };
+      }
+      const list = matched.length > 1 ? matched : profile.communityProjects;
+      return {
+        paragraphs: [matched.length > 1
+          ? "Here are the community projects that match:"
+          : "She has worked on several community and social projects, including:"],
+        list: list.map((p) => `${p.title}: ${p.summary}`),
+        links: [L.communityProjectsPage],
+      };
+    },
   },
   {
     intent: "milestones",
@@ -264,14 +297,26 @@ const rules = [
   },
   {
     intent: "projects",
-    test: (q) => /\b(projects?|portfolio|work samples?|examples?|built|build|case stud\w*|github|show)\b/.test(q),
-    reply: () => ({
-      paragraphs: [
-        "Her tech projects include " + profile.techProjectNames.map((p) => p.title).join(", ") + ".",
-        "Her community and social projects are listed on the Community page ^^",
-      ],
-      links: [L.techProjectsPage, L.communityProjectsPage],
-    }),
+    test: (q) =>
+      /\b(projects?|portfolio|work samples?|examples?|built|build|case stud\w*|github|show)\b/.test(q) ||
+      /\b(buyershield|indiamart|uniqlo|dine ?flow)\b/.test(q),
+    reply: (q = "") => {
+      const matched = matchProjects(q, profile.techProjectNames, TECH_KEYS);
+      if (matched.length === 1) {
+        const p = matched[0];
+        return {
+          paragraphs: [`${p.title} is one of her tech projects.`],
+          links: [{ label: p.title, href: "/" + p.page, external: false }],
+        };
+      }
+      return {
+        paragraphs: [
+          "Her tech projects include " + profile.techProjectNames.map((p) => p.title).join(", ") + ".",
+          "Her community and social projects are listed on the Community page ^^",
+        ],
+        links: [L.techProjectsPage, L.communityProjectsPage],
+      };
+    },
   },
   {
     intent: "skills",
@@ -409,7 +454,7 @@ export function getReply(message) {
 
   for (const rule of rules) {
     if (rule.test(q, raw)) {
-      return { intent: rule.intent, ...rule.reply() };
+      return { intent: rule.intent, ...rule.reply(q) };
     }
   }
 

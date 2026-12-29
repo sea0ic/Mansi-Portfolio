@@ -74,6 +74,8 @@ const expected = {
   "has she done some volunteering work": "community-projects",
   "volunteering": "community-projects",
   "social": "community-projects",
+  "What is Sundaria?": "community-projects",
+  "What is BuyerShield?": "projects",
   "brnads": "brands",
   "educaton": "education",
   "yotube channel": "youtube",

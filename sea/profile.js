@@ -56,9 +56,9 @@
                                                                            
                                        
                                                                            
-                                                         
+                                                                       
                                                                         
-                                                          
+                                                                        
                                                                                        
                                                                       
                     
@@ -168,18 +168,18 @@ export const profile             = {
   brandPricing: { startsFrom: "$100" },
 
   techProjectNames: [
-    { title: "BuyerShield AI for IndiaMart", summary: "" },
-    { title: "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?", summary: "" },
-    { title: "DineFlow DBMS", summary: "" },
+    { title: "BuyerShield AI for IndiaMart", summary: "", page: "techProjects/IndiaMart.html" },
+    { title: "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?", summary: "", page: "techProjects/uniqlo.html" },
+    { title: "DineFlow DBMS", summary: "", page: "techProjects/DineFlow.html" },
   ],
 
   communityProjects: [
-    { title: "Sonderia", summary: "a global citizenship education project funded by UNESCO APCEIU" },
-    { title: "Lions Club Initiatives", summary: "local community service and impact projects" },
-    { title: "Speaker & Panelist", summary: "public talks and discussions" },
-    { title: "Volunteering for education", summary: "volunteer support for education-focused projects" },
-    { title: "Conferences & Forums", summary: "engagement with international conferences and youth forums" },
-    { title: "Cultural Immersion Programs", summary: "cross-cultural learning and cultural exchange" },
+    { title: "Sonderia", summary: "a global citizenship education project funded by UNESCO APCEIU", page: "socialProjects/sonderia.html" },
+    { title: "Lions Club Initiatives", summary: "local community service and impact projects", page: "socialProjects/lions-club.html" },
+    { title: "Speaker & Panelist", summary: "public talks and discussions", page: "socialProjects/speaker.html" },
+    { title: "Volunteering for education", summary: "volunteer support for education-focused projects", page: "socialProjects/volunteer.html" },
+    { title: "Conferences & Forums", summary: "engagement with international conferences and youth forums", page: "socialProjects/conferences.html" },
+    { title: "Cultural Immersion Programs", summary: "cross-cultural learning and cultural exchange", page: "socialProjects/cultural-immersion.html" },
   ],
 
   recentRoles: [

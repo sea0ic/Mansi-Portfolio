@@ -399,8 +399,15 @@
   gap: 10px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+}
+
+/* Message text stays plain, selectable text: no mask or filter over it, so it
+   can be highlighted and copied like any other page text. */
+.sea-log,
+.sea-log * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 .sea-log:focus-visible {
