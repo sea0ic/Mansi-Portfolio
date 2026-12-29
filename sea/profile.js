@@ -100,7 +100,7 @@ export const profile             = {
   ],
 
   highlights: [
-    "Artificial Intelligence Engineer Intern at AI TopTrends, Surabaya, since September 2023.",
+    "Artificial Intelligence Engineer Intern at AI TopTrends, Surabaya, since September 2026.",
     "Builds technical projects spanning database design, AI product strategy, and web development.",
     "Recipient of the fully funded KNB Scholarship from the Government of Indonesia.",
     "Creates tech and educational content on scholarships, opportunities, and volunteering.",
