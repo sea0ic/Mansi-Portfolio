@@ -2,7 +2,7 @@
 // Replies are local and rule-based (see sea-replies.js). Nothing the visitor
 // types is stored, sent over the network, or submitted anywhere.
 
-import { getReply, latestProjectReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=17";
+import { getReply, latestProjectReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=19";
 import { loadLatestTechProject } from "./sea-projects.js?v=8";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

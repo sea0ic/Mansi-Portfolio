@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=17";
+import { profile } from "./profile.js?v=19";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -80,6 +80,30 @@ const rules = [
         "I couldn't load her newest project just now, but her Tech Projects page always has the full list, with the most recent first.",
       ],
       links: [L.techProjectsPage],
+    }),
+  },
+  {
+    intent: "sonderia-impact",
+    test: (q) =>
+      /\bsonderia\b/.test(q) &&
+      /\b(how many|reach\w*|people|participants|countries|impact|results?|outcome|partners?|workshop|who)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "Sonderia reached 134k+ people, with 18 young participants from 6 countries over a 2-day workshop. Its partners were UNESCO APCEIU and the Biji-Biji Initiative.",
+      ],
+      links: [{ label: "Sonderia", href: "/socialProjects/sonderia.html", external: false }],
+    }),
+  },
+  {
+    intent: "speaking-invite",
+    test: (q) =>
+      /\b(speak\w*|panel\w*|webinar|workshop|guest|host|keynote)\b/.test(q) &&
+      /\b(invite\w*|book\w*|hire|at (our|my|the)|for (our|my|the)|can she|would she|available)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "For speaking or workshop invitations, send a short outline through the contact section. Include the event, date, format and audience.",
+      ],
+      links: [L.contact],
     }),
   },
   {
@@ -169,6 +193,65 @@ const rules = [
       ],
     }),
   },
+  // Latest upload: the site cannot see new uploads, so point to the Videos page
+  {
+    intent: "latest-video",
+    test: (q) =>
+      /\b(latest|newest|most recent|recent|last|new)\b[\w\s]{0,12}\b(videos?|uploads?|vids?|content)\b/.test(q) ||
+      /\bwhat'?s? (her|the|mansi's) (latest|newest|recent|new)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "I can't see new uploads, so the newest video is always on her channel's Videos page. Her channel is " + profile.publicChannels.youtube.handle + ".",
+      ],
+      links: [
+        { label: "All videos on YouTube", href: "https://www.youtube.com/@seaci/videos", external: true },
+        youtube,
+      ],
+    }),
+  },
+  // Sonderia impact, from the project page
+  // Scholarship advice: point to the tracker and her content, no personal advice
+  {
+    intent: "scholarship-advice",
+    test: (q) =>
+      /\b(scholarships?|grants?|apply|application|applying|kuliah)\b/.test(q) &&
+      /\b(help|tips?|advice|how (do|can|to)|guide|recommend|where)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "Her content covers scholarship applications, interviews and documents for students. Her ARAH project is a scholarship tracker for students, and her videos go through the process step by step.",
+      ],
+      links: [
+        { label: "ARAH scholarship tracker", href: "/techProjects/arah.html", external: false },
+        { label: "All videos on YouTube", href: "https://www.youtube.com/@seaci/videos", external: true },
+      ],
+    }),
+  },
+  // ARAH on its own
+  {
+    intent: "arah",
+    test: (q) => /\barah\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "ARAH (meaning \"direction\" in Indonesian) is a scholarship tracking platform that helps students discover, manage and apply to opportunities that match their profile.",
+      ],
+      links: [{ label: "ARAH", href: "/techProjects/arah.html", external: false }],
+    }),
+  },
+  // Ethics and responsible AI, grounded in her case studies
+  {
+    intent: "ai-ethics",
+    test: (q) =>
+      /\b(ethic\w*|responsib\w*|bias\w*|fair\w*|safe(ty)?|trust\w*|misinformation|scams?)\b/.test(q) &&
+      /\b(ai|artificial|tech|technology|model|llm|chatbot|data|her work|her projects?)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "Her work is built around practical, user-centred technology. Her BuyerShield case study looks at protecting buyers from scams while keeping genuine leads useful for suppliers.",
+        "For the reasoning behind it, the case study is the best place to read.",
+      ],
+      links: [{ label: "BuyerShield case study", href: "/techProjects/IndiaMart.html", external: false }],
+    }),
+  },
+  // Speaking and workshop invitations
   {
     intent: "content-topics",
     test: (q) =>
@@ -236,9 +319,10 @@ const rules = [
   {
     intent: "education",
     test: (q) =>
-      /\b(education|university|degree|studied|study|studies|school|college|informatics|undergraduate)\b/.test(q) ||
+      !/\b(case study|uniqlo|project)\b/.test(q) &&
+      (/\b(education|university|degree|studied|study|studies|school|college|informatics|undergraduate)\b/.test(q) ||
       /\bwhere (did|does) (she|mansi) (study|go)\b/.test(q) ||
-      /\bis (she|mansi) a student\b/.test(q),
+      /\bis (she|mansi) a student\b/.test(q)),
     reply: () => ({
       paragraphs: [profile.education],
       links: [L.milestones],
@@ -305,7 +389,7 @@ const rules = [
       if (matched.length === 1) {
         const p = matched[0];
         return {
-          paragraphs: [`${p.title} is one of her tech projects.`],
+          paragraphs: [p.summary ? `${p.title}: ${p.summary}.` : `${p.title} is one of her tech projects.`],
           links: [{ label: p.title, href: "/" + p.page, external: false }],
         };
       }
@@ -332,7 +416,7 @@ const rules = [
     test: (q) => /\b(youtube|channel|videos?|content|seaci)\b/.test(q),
     reply: () => ({
       paragraphs: [
-        `Mansi creates tech and educational content for students on scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}, with ${profile.publicChannels.youtube.subscribers} subscribers.`,
+        `Mansi creates tech and educational content for students on scholarships, opportunities, and volunteering. You can find her videos on her YouTube channel, ${profile.publicChannels.youtube.handle}.`,
       ],
       links: [youtube],
     }),

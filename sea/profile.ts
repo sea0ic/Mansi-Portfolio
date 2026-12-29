@@ -167,9 +167,9 @@ export const profile: SeaProfile = {
   brandPricing: { startsFrom: "$100" },
 
   techProjectNames: [
-    { title: "BuyerShield AI for IndiaMart", summary: "", page: "techProjects/IndiaMart.html" },
-    { title: "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?", summary: "", page: "techProjects/uniqlo.html" },
-    { title: "DineFlow DBMS", summary: "", page: "techProjects/DineFlow.html" },
+    { title: "BuyerShield AI for IndiaMart", summary: "an LLM-powered trust layer for IndiaMART that helps protect buyers from scams while improving lead quality for suppliers", page: "techProjects/IndiaMart.html" },
+    { title: "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?", summary: "a strategic case study on whether Uniqlo's premium-mall store strategy in Indonesia fits its 'Made for All' promise", page: "techProjects/uniqlo.html" },
+    { title: "DineFlow DBMS", summary: "a database management system for a fast-casual restaurant, covering orders, payments, loyalty rewards and kitchen tracking", page: "techProjects/DineFlow.html" },
   ],
 
   communityProjects: [
