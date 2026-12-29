@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=9";
+import { profile } from "./profile.js?v=10";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -105,9 +105,9 @@ const rules = [
       return {
         paragraphs: [
           `She has worked with ${list}.`,
-          "Interested in a brand partnership? Use “Work with me” in the menu at the top ;)",
+          "Interested in a brand partnership? The brand collaborations page has the details ;)",
         ],
-        links: [L.creatives, L.contact],
+        links: [L.partnership, L.creatives],
       };
     },
   },
@@ -120,7 +120,7 @@ const rules = [
         "Potentially, yes ^^ " + profile.collaboration.openTo.replace(/^Mansi is/, "She's"),
         "Please use the portfolio's contact route and include your idea, timeline, and what you need help with.",
       ],
-      links: [L.contact, L.consultation],
+      links: [L.partnership, L.contact, L.consultation],
     }),
   },
   {

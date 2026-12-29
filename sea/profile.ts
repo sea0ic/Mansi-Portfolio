@@ -56,6 +56,7 @@ export interface SeaProfile {
     about: PortfolioLink;
     milestones: PortfolioLink;
     creatives: PortfolioLink;
+    partnership: PortfolioLink;
     contact: PortfolioLink;
     consultation: PortfolioLink;
   };
@@ -141,6 +142,7 @@ export const profile: SeaProfile = {
     about: { label: "About", href: "#about" },
     milestones: { label: "Milestones", href: "#milestones" },
     creatives: { label: "Creatives", href: "#creatives" },
+    partnership: { label: "Brand collaborations", href: "brand-collaboration.html" },
     contact: { label: "Contact section", href: "#contact" },
     consultation: { label: "Consultation page", href: "scholarship/consultation.html" },
   },
