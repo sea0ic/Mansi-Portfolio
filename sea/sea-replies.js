@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=14";
+import { profile } from "./profile.js?v=16";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -76,19 +76,6 @@ const rules = [
     }),
   },
   {
-    intent: "pricing-availability",
-    test: (q) =>
-      /\b(price|pricing|cost|costs|fee|fees|rate|rates|charge|paid|pay|salary|budget|free|available|availability|when can|timezone|time zone|start date)\b/.test(q),
-    reply: () => ({
-      paragraphs: [
-        "I don't want to guess on that one, but I can point you to the right place.",
-        "Pricing and availability aren't in my notes. The consultation page or the contact section is the best place to ask.",
-      ],
-      links: [L.consultation, L.contact],
-    }),
-  },
-  // Personal questions: playful, friendly, and never answered.
-  {
     intent: "personal-relationship",
     test: (q) => /\b(boyfriend|girlfriend|dating|crush|relationship|married|husband|wife|love life|significant other|single)\b/.test(q),
     reply: () => ({
@@ -120,6 +107,19 @@ const rules = [
     }),
   },
   // Brands and viewers asking about the channel
+  {
+    intent: "pricing-availability",
+    test: (q) =>
+      /\b(price|pricing|cost|costs|fee|fees|rate|rates|charge|paid|pay|salary|budget|free|available|availability|when can|timezone|time zone|start date)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "I don't want to guess on that one, but I can point you to the right place.",
+        "Pricing and availability aren't in my notes. The consultation page or the contact section is the best place to ask.",
+      ],
+      links: [L.consultation, L.contact],
+    }),
+  },
+  // Personal questions: playful, friendly, and never answered.
   {
     intent: "audience",
     test: (q) =>
@@ -179,7 +179,8 @@ const rules = [
       const term = /\b(social|community|volunteer\w*|lions?|sonderia|cultural|conferences?|speakers?|panelists?|speaking|outreach|charity|youth forums?)\b/.test(q);
       const work = /\b(projects?|work|worked|initiatives?|programs?|programmes?|activities|involved|involvement|done|do|did|led|lead|events?|impact|service|talks?|forums?)\b/.test(q);
       const direct = /\b(sonderia|speakers?|panelists?|social impact|community work|volunteer\w*)\b/.test(q);
-      return term && (work || direct) || direct;
+      const short = q.split(" ").length <= 2;
+      return (term && (work || direct || short)) || direct;
     },
     reply: () => ({
       paragraphs: ["She has worked on several community and social projects, including:"],
@@ -223,7 +224,9 @@ const rules = [
     test: (q) =>
       /\b(brands?|companies|sponsors?)\b[\w\s']*\b(worked|work|partnered|collaborated)\b/.test(q) ||
       /\b(worked|partnered|collaborated) with\b[\w\s']*\b(brands?|companies|sponsors?)\b/.test(q) ||
-      /\bwho has (she|mansi) worked with\b/.test(q),
+      /\bwho has (she|mansi) worked with\b/.test(q) ||
+      // A short message that only names brands ("brands", "which brands")
+      (/\b(brands?|sponsors?)\b/.test(q) && q.split(" ").length <= 3 && !/\b(partner\w*|collab\w*)\b/.test(q)),
     reply: () => {
       const b = profile.brandsWorkedWith;
       const list = b.length > 1 ? `${b.slice(0, -1).join(", ")} and ${b.at(-1)}` : b[0];
@@ -331,13 +334,64 @@ const rules = [
   },
 ];
 
+// Words SEA's rules look for. A visitor's misspelled word is matched to the
+// closest of these, so "voluteering" still reaches the volunteer answer.
+const VOCAB = [
+  "volunteer", "volunteers", "volunteering", "volunteered", "volunteer work",
+  "collaborated", "companies", "company",
+  "social", "community", "projects", "project", "sonderia", "speaker", "speakers",
+  "panelist", "conference", "conferences", "cultural", "immersion", "milestones",
+  "milestone", "education", "university", "studies", "student", "brands", "brand",
+  "subscribers", "subscriber", "youtube", "consultation", "collaborate",
+  "collaboration", "contact", "recruiter", "resume", "portfolio", "scholarship",
+  "scholarships", "skills", "highlights", "latest", "pricing", "videos", "video",
+  "topics", "audience", "boyfriend", "girlfriend", "salary", "income", "hiring",
+  "lions", "mentor", "president", "coordinator", "about", "work", "worked", "built",
+  "build", "study", "social", "tech", "technical", "career", "experience", "intern",
+  "internship", "sponsor", "sponsored", "partner", "partnership", "channel",
+  "followers", "views", "email", "phone", "linkedin", "instagram", "hello", "thanks",
+  "thank", "project", "portfolio", "available", "availability", "price", "rate",
+];
+
+function editDistance(a, b) {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+
+function correctWord(word) {
+  // Short words are left alone so ordinary words are never changed by mistake.
+  if (word.length < 5 || VOCAB.includes(word)) return word;
+  const maxDist = word.length >= 8 ? 2 : 1;
+  let best = null;
+  let bestDist = Infinity;
+  let ties = 0;
+  for (const candidate of VOCAB) {
+    if (candidate.includes(" ")) continue;
+    // Swapped letters ("brnads") count as one typo.
+    const d = [...word].sort().join("") === [...candidate].sort().join("") ? 1 : editDistance(word, candidate);
+    if (d < bestDist) { best = candidate; bestDist = d; ties = 1; }
+    else if (d === bestDist) ties++;
+  }
+  return bestDist <= maxDist && ties === 1 ? best : word;
+}
+
 function normalise(text) {
-  return text
+  const clean = text
     .toLowerCase()
     .replace(/[’‘]/g, "'")
     .replace(/[^a-z0-9@'+.\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  return clean.split(" ").map(correctWord).join(" ");
 }
 
 /**
