@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=8";
+import { profile } from "./profile.js?v=9";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -159,7 +159,7 @@ const rules = [
     test: (q) => /\b(youtube|channel|videos?|content|seaci)\b/.test(q),
     reply: () => ({
       paragraphs: [
-        `Mansi creates tech and educational content for students on scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}.`,
+        `Mansi creates tech and educational content for students on scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}, with ${profile.publicChannels.youtube.subscribers} subscribers.`,
       ],
       links: [youtube],
     }),

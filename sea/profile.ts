@@ -44,7 +44,7 @@ export interface SeaProfile {
     howToReachOut: string;
   };
   publicChannels: {
-    youtube: { handle: string; url: string };
+    youtube: { handle: string; url: string; subscribers: string };
   };
   /** Existing portfolio routes SEA may point to. Nothing else. */
   links: {
@@ -126,7 +126,8 @@ export const profile: SeaProfile = {
   },
 
   publicChannels: {
-    youtube: { handle: "@seaci", url: "https://www.youtube.com/@seaci" },
+    // subscribers is typed in by hand (also shown on the homepage); update both together
+    youtube: { handle: "@seaci", url: "https://www.youtube.com/@seaci", subscribers: "13.8K" },
   },
 
   // Explicit .html paths work on any static preview; the live server's

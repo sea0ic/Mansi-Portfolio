@@ -45,7 +45,7 @@
                           
     
                    
-                                             
+                                                                  
     
                                                                   
           
@@ -127,7 +127,8 @@ export const profile             = {
   },
 
   publicChannels: {
-    youtube: { handle: "@seaci", url: "https://www.youtube.com/@seaci" },
+    // subscribers is typed in by hand (also shown on the homepage); update both together
+    youtube: { handle: "@seaci", url: "https://www.youtube.com/@seaci", subscribers: "13.8K" },
   },
 
   // Explicit .html paths work on any static preview; the live server's
