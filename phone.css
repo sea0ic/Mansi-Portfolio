@@ -743,10 +743,10 @@ body {
 
 .creatives-grid {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 580px);
-  gap: 56px;
+  grid-template-columns: 30% 60%;
+  gap: 0;
   align-items: start;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 /* sits level with the top of the video card */
