@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=3";
+import { profile } from "./profile.js?v=4";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -50,6 +50,19 @@ const rules = [
     }),
   },
   {
+    intent: "latest-project",
+    // sea.js swaps this fallback for the live answer from techPro.html.
+    test: (q) =>
+      /\b(latest|newest|recent|most recent|current|currently|new|last)\b[\w\s']*\b(projects?|work|working|built|build|building)\b/.test(q) ||
+      /\b(what('s| is| has)? (she|mansi) (been )?(working on|building))\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "I couldn't load her newest project just now, but her Tech Projects page always has the full list, with the most recent at the end.",
+      ],
+      links: [L.techProjectsPage],
+    }),
+  },
+  {
     intent: "pricing-availability",
     test: (q) =>
       /\b(price|pricing|cost|costs|fee|fees|rate|rates|charge|paid|pay|salary|budget|free|available|availability|when can|timezone|time zone|start date)\b/.test(q),
@@ -76,7 +89,7 @@ const rules = [
     intent: "recruiter",
     test: (q) => /\b(recruit\w*|hiring|hire|job|role|position|resume|cv|candidate|interview|employ\w*)\b/.test(q),
     reply: () => ({
-      paragraphs: [S.recruiter, "For a role or interview, please reach out through the contact section."],
+      paragraphs: [S.recruiter, "For roles or interviews, the contact section is the best way to reach her."],
       links: [L.techProjects, L.contact],
     }),
   },
@@ -108,8 +121,8 @@ const rules = [
     test: (q) => /\b(projects?|portfolio|work samples?|examples?|built|build|case stud\w*|github|show)\b/.test(q),
     reply: () => ({
       paragraphs: [
-        "You can find that in the Projects section ^^ It has the latest project summaries and links.",
-        "There are tech projects and community projects, each with a page that lists more.",
+        "You can find that in the Projects section ^^ Each project has a short summary and a link to the full project.",
+        "Her tech projects come first, with her community work alongside.",
       ],
       links: [L.techProjects, L.communityProjects, L.techProjectsPage, L.communityProjectsPage],
     }),
@@ -118,7 +131,7 @@ const rules = [
     intent: "skills",
     test: (q) => /\b(skills?|strengths?|good at|expertise|stack|tools|capabilit\w*|speciali\w*)\b/.test(q),
     reply: () => ({
-      paragraphs: ["The short version is: AI development and technical projects come first, alongside making opportunities easier to act on."],
+      paragraphs: ["The short version is: AI development, backed by hands-on technical projects."],
       list: profile.strengths,
       links: [L.techProjects],
     }),
@@ -128,7 +141,7 @@ const rules = [
     test: (q) => /\b(youtube|channel|videos?|content|seaci)\b/.test(q),
     reply: () => ({
       paragraphs: [
-        `Mansi makes public, student-focused content about scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}.`,
+        `Mansi creates tech and educational content for students on scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}.`,
       ],
       links: [youtube],
     }),
@@ -138,7 +151,7 @@ const rules = [
     test: (q) =>
       /\b(scholarship|experience|background|highlights?|achiev\w*|accomplish\w*|intern\w*|milestones?|career)\b/.test(q),
     reply: () => ({
-      paragraphs: ["Here are the highlights I can share:"],
+      paragraphs: ["Here's a quick overview of her background:"],
       list: profile.highlights,
       links: [L.milestones, L.techProjects],
     }),
@@ -157,7 +170,7 @@ const rules = [
       /\bwhat (does|do) (mansi|she|her)\b.*\bdo\b/.test(q) ||
       /\b(who is (mansi|she)|about (mansi|her)|tell me about|bio|introduce|what is (her|mansi'?s?) (job|work|role|field)|does she do)\b/.test(q),
     reply: () => ({
-      paragraphs: [F.whatDoesMansiDo.answer, `Her headline: ${profile.identity.headline}.`],
+      paragraphs: [F.whatDoesMansiDo.answer, `In one line: ${profile.identity.headline}.`],
       links: [L.about, L.techProjects],
     }),
   },
@@ -207,6 +220,25 @@ export function getReply(message) {
     intent: "unknown",
     paragraphs: [S.unknown],
     links: [L.techProjects, L.contact],
+  };
+}
+
+/**
+ * SEA's answer once the latest tech project has been read from techPro.html.
+ * @param {{ title: string, description: string, href: string }} project
+ * @returns {SeaReply}
+ */
+export function latestProjectReply(project) {
+  const paragraphs = [`Her latest tech project is “${project.title}”.`];
+  if (project.description) {
+    const d = project.description.replace(/\s*\.$/, "");
+    paragraphs.push(d.charAt(0).toUpperCase() + d.slice(1) + ".");
+  }
+  paragraphs.push("You can read the full project at the link below ^^");
+  return {
+    intent: "latest-project",
+    paragraphs,
+    links: [{ label: "View project", href: project.href }, L.techProjectsPage],
   };
 }
 

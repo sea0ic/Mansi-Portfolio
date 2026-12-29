@@ -86,11 +86,11 @@ export const profile             = {
     name: "Mansi Bhavsar",
     assistantName: "SEA",
     widgetTitle: "SEA — Mansi’s portfolio assistant",
-    headline: "AI Developer & Educational, Opportunity-Focused Content Creator",
+    headline: "AI Developer & Tech + Educational Content Creator",
   },
 
   bio:
-    "Mansi is an AI developer who enjoys turning useful technology into clear, practical experiences. Her main focus is AI development and her technical projects, alongside educational, opportunity-focused content for students. She builds approachable projects, explains ideas in plain language, and cares about helping people find paths that can genuinely move them forward.",
+    "Mansi is an AI developer focused on building practical, user-centred technology. Her core work is AI development and hands-on technical projects, from database design to AI product strategy. Alongside this, she creates tech and educational content that helps students discover and act on scholarships and opportunities.",
 
   workingStyle: [
     "Practical and user-focused",
@@ -101,17 +101,17 @@ export const profile             = {
 
   highlights: [
     "Works as an AI developer intern.",
-    "Creates student-focused content about scholarships, opportunities, and volunteering.",
-    "Earned a fully funded scholarship after sustained effort and shares opportunity-focused insights with her audience.",
-    "Builds portfolio and web experiences that make her work easy to explore.",
+    "Builds technical projects spanning database design, AI product strategy, and web development.",
+    "Recipient of the fully funded KNB Scholarship from the Government of Indonesia.",
+    "Creates tech and educational content on scholarships, opportunities, and volunteering.",
   ],
 
   strengths: [
     "AI development and prototyping",
     "Building technical and web projects",
     "Explaining technical ideas clearly",
-    "Content strategy for student opportunities",
-    "Researching and communicating scholarship and volunteering opportunities",
+    "Tech and educational content strategy",
+    "Researching scholarship and volunteering opportunities",
   ],
 
   collaboration: {
@@ -143,16 +143,16 @@ export const profile             = {
     whatDoesMansiDo: {
       question: "What does Mansi do?",
       answer:
-        "Mansi works in tech, with AI development and her technical projects as her main focus. She also creates educational, opportunity-focused content for students.",
+        "Mansi is an AI developer. Her core focus is AI development and hands-on technical projects, and she also creates tech and educational content that helps students find and act on opportunities.",
     },
     strengths: {
       question: "What are Mansi's strengths?",
       answer:
-        "Her strengths include AI development and prototyping, building technical and web projects, and turning opportunities into practical guidance for students.",
+        "Her core strengths are AI development and prototyping, building technical and web projects, and explaining technical ideas clearly. She also brings experience in tech and educational content for students.",
     },
     projects: {
       question: "Where can I see her projects?",
-      answer: "The Projects section of this portfolio has the latest project summaries and links.",
+      answer: "Her Tech Projects section has a summary and a link for each project.",
     },
     collaborate: {
       question: "Can I collaborate with Mansi?",
@@ -206,7 +206,7 @@ export const profile             = {
     unknown:
       "I don't have a reliable answer for that, and I don't want to make one up <3 The relevant portfolio section or contact route is the best next step.",
     recruiter:
-      "The short version is: Mansi's focus is AI development and hands-on technical projects. The Projects section is the best place to see the work itself.",
+      "The short version is: Mansi is an AI developer whose work is grounded in hands-on technical projects. Her Tech Projects section is the best place to see that work in detail.",
     collaboration:
       "That could be worth exploring ;) Please use the portfolio's contact route and include your idea, timeline, and what you need help with.",
   },

@@ -38,7 +38,8 @@ if (/technical[- ]writ/i.test(tsSource.replace(/^\s*(\/\*|\*).*$/gm, "")))
 
 // 3. Reply checks
 const { profile } = await import("./profile.js?" + Date.now());
-const { getReply } = await import("./sea-replies.js");
+const { getReply, latestProjectReply } = await import("./sea-replies.js");
+const { parseLatestTechProject, TECH_PROJECTS_PAGE } = await import("./sea-projects.js");
 
 const indexHtml = readFileSync(join(site, "index.html"), "utf8");
 const linkExists = (href) => {
@@ -69,6 +70,10 @@ const expected = {
   "hello": "greeting",
   "thanks!": "thanks",
   "What is the capital of France?": "unknown",
+  "What is the latest project she worked on?": "latest-project",
+  "What's her newest project?": "latest-project",
+  "What is Mansi working on?": "latest-project",
+  "Show me her recent work": "latest-project",
   "": "empty",
 };
 
@@ -94,9 +99,40 @@ for (const [q, intent] of Object.entries(expected)) {
   }
 }
 
-const sea = readFileSync(join(here, "sea-replies.js"), "utf8") + readFileSync(join(here, "sea.js"), "utf8");
-if (/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|WebSocket)\b/.test(sea))
-  fail("SEA code uses network or storage APIs");
+// Latest project: read the real Tech Projects page the same way the browser does
+const techHtml = readFileSync(join(site, TECH_PROJECTS_PAGE), "utf8");
+const latest = parseLatestTechProject(techHtml, "https://example.test/" + TECH_PROJECTS_PAGE);
+if (!latest) {
+  fail(`no tech project found in ${TECH_PROJECTS_PAGE}`);
+} else {
+  const rel = new URL(latest.href).pathname.slice(1);
+  if (!existsSync(join(site, rel))) fail(`latest tech project links to missing page ${rel}`);
+  const text = latestProjectReply(latest).paragraphs.join(" ");
+  for (const re of banned) if (re.test(text)) fail(`latest-project reply matches banned pattern ${re}`);
+  console.log(`✓ latest tech project: "${latest.title}" -> ${rel}`);
+}
+const fixture = `<div class="grid-item" data-project="techProjects/a.html"><h3>A</h3><p>first.</p></div>
+  <div class="grid-item" data-project="techProjects/b.html"><h3>B &amp; C</h3><p> second one.</p></div>
+  <div class="grid-item" data-project="socialProjects/x.html"><h3>Placeholder</h3></div>
+  <!-- <div class="grid-item" data-project="techProjects/hidden.html"><h3>Hidden</h3></div> -->`;
+const f = parseLatestTechProject(fixture, "https://example.test/techPro.html");
+if (f?.title !== "B & C" || !f.href.endsWith("/techProjects/b.html"))
+  fail(`latest-project parser picked ${JSON.stringify(f)}; expected "B & C"`);
+const fr = latestProjectReply(f).paragraphs.join(" ");
+if (!fr.includes("“B & C”") || !fr.includes("Second one.")) fail(`latest-project reply text is off: ${fr}`);
+
+// Network and storage: SEA may only read techPro.html, and stores nothing
+const read = (name) => readFileSync(join(here, name), "utf8");
+const noNetwork = read("sea-replies.js") + read("sea.js");
+if (/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\b/.test(noNetwork))
+  fail("sea.js / sea-replies.js use network APIs (only sea-projects.js may, to read techPro.html)");
+const projectsJs = read("sea-projects.js");
+if ((projectsJs.match(/\bfetch\(/g) ?? []).length !== 1 || !/fetch\(TECH_PROJECTS_PAGE,/.test(projectsJs))
+  fail("sea-projects.js must only fetch TECH_PROJECTS_PAGE");
+if (/\b(XMLHttpRequest|sendBeacon|WebSocket|method\s*:|body\s*:)/.test(projectsJs))
+  fail("sea-projects.js must only read, never send");
+if (/\b(localStorage|sessionStorage|indexedDB|document\.cookie)\b/.test(noNetwork + projectsJs))
+  fail("SEA code uses browser storage");
 
 if (failures.length) {
   console.error(`✗ ${failures.length} check(s) failed:\n  - ` + failures.join("\n  - "));

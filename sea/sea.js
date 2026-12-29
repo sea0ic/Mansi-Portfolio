@@ -2,7 +2,8 @@
 // Replies are local and rule-based (see sea-replies.js). Nothing the visitor
 // types is stored, sent over the network, or submitted anywhere.
 
-import { getReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=3";
+import { getReply, latestProjectReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=4";
+import { loadLatestTechProject } from "./sea-projects.js?v=4";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -242,14 +243,25 @@ function init() {
     ui.log.append(typing);
     scrollToEnd();
 
-    window.setTimeout(
-      () => {
-        typing.remove();
-        addSea(getReply(question));
-        busy = false;
-      },
-      reduceMotion ? 0 : 450
-    );
+    const wait = new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 0 : 450));
+    Promise.all([resolveReply(question), wait]).then(([reply]) => {
+      typing.remove();
+      addSea(reply);
+      busy = false;
+    });
+  }
+
+  // Most replies are instant. "Latest project" reads techPro.html first and
+  // falls back to the static reply if that page can't be read.
+  async function resolveReply(question) {
+    const reply = getReply(question);
+    if (reply.intent !== "latest-project") return reply;
+    try {
+      const project = await loadLatestTechProject();
+      return project ? latestProjectReply(project) : reply;
+    } catch {
+      return reply;
+    }
   }
 
   let closeTimer = 0;
