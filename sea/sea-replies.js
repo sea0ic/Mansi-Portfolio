@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=10";
+import { profile } from "./profile.js?v=12";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -63,6 +63,19 @@ const rules = [
     }),
   },
   {
+    intent: "brand-pricing",
+    test: (q) =>
+      /\b(brands?|sponsor\w*|partner\w*|collab\w*|integrations?|feature|sponsored|video)\b/.test(q) &&
+      /\b(price|pricing|prices|cost|costs|rate|rates|how much|charge|charges|fee|fees|budget|pay)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        `Brand collaborations start from ${profile.brandPricing.startsFrom}. The final rate depends on the format, scope and timeline.`,
+        "Send a short brief through the brand collaboration page and the details can be worked out from there.",
+      ],
+      links: [L.partnership, L.creatives],
+    }),
+  },
+  {
     intent: "pricing-availability",
     test: (q) =>
       /\b(price|pricing|cost|costs|fee|fees|rate|rates|charge|paid|pay|salary|budget|free|available|availability|when can|timezone|time zone|start date)\b/.test(q),
@@ -72,6 +85,78 @@ const rules = [
         "Pricing and availability aren't in my notes. The consultation page or the contact section is the best place to ask.",
       ],
       links: [L.consultation, L.contact],
+    }),
+  },
+  // Personal questions: playful, friendly, and never answered.
+  {
+    intent: "personal-relationship",
+    test: (q) => /\b(boyfriend|girlfriend|dating|crush|relationship|married|husband|wife|love life|significant other|single)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Curious huh? ;) I can't answer that one, though. You'll have to talk to Mansi personally. Good luck!"],
+    }),
+  },
+  {
+    intent: "personal-money",
+    test: (q) =>
+      /\b(salary|income|net worth|how much money)\b/.test(q) ||
+      /\bhow much\b.*\b(she|mansi|her)\b.*\b(earn|earns|make|makes|paid|get|gets)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Ooh, bold question ^^ I can't share anything about money or income. You'll have to ask Mansi personally. Good luck!"],
+    }),
+  },
+  {
+    intent: "personal-age",
+    test: (q) => /\b(how old|her age|mansi's age|her birthday|when was (she|mansi) born)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Haha, nice try ;) I don't share personal details like that. You'll have to ask Mansi herself. Good luck!"],
+    }),
+  },
+  {
+    intent: "personal-private",
+    test: (q) =>
+      /\b(where does (she|mansi) live|where (is|does) (she|mansi) (live|based)|her address|her house|her family|parents|religion)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["That's a private one, and I'm not the right guide for it. Mansi can share what she wants to herself. Good luck!"],
+    }),
+  },
+  // Brands and viewers asking about the channel
+  {
+    intent: "audience",
+    test: (q) =>
+      /\b(subscribers?|subs|views|audience|viewers?|followers|geograph\w*|countries|country|where are (her|the) (viewers|audience|followers))\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        `She has ${profile.publicChannels.youtube.subscribers} subscribers and ${profile.channelStats.totalViews} total views on YouTube.`,
+        `Her top viewers are in ${profile.channelStats.topGeography}.`,
+      ],
+      links: [youtube, L.creatives],
+    }),
+  },
+  {
+    intent: "top-videos",
+    test: (q) =>
+      /\b(top|popular|best|most viewed|most popular|viral)\b[\w\s]*\b(videos?|content|uploads?)\b/.test(q) ||
+      /\b(videos?)\b[\w\s]*\b(top|popular|best|most viewed)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Here are some of her most popular videos ^^"],
+      links: [
+        ...profile.topVideos.map((v) => ({
+          label: v.title.length > 40 ? v.title.slice(0, 37) + "…" : v.title,
+          href: `https://www.youtube.com/watch?v=${v.id}`,
+          external: true,
+        })),
+        { label: "All videos", href: "https://www.youtube.com/@seaci/videos", external: true },
+      ],
+    }),
+  },
+  {
+    intent: "content-topics",
+    test: (q) =>
+      /\b(topics?|what (kind of )?(content|videos?)|videos? about|content about|her content|your content|what (does|do) (she|mansi|her videos|her content) (make|post|create|talk|cover))\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Her videos are mostly tech and education for students, covering:"],
+      list: profile.contentTopics,
+      links: [youtube],
     }),
   },
   {

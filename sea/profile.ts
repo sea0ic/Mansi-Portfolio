@@ -46,6 +46,14 @@ export interface SeaProfile {
   publicChannels: {
     youtube: { handle: string; url: string; subscribers: string };
   };
+  /** Channel-wide figures, typed in by hand (update with the homepage). */
+  channelStats: { totalViews: string; topGeography: string };
+  /** What her videos cover, taken from her channel's titles. */
+  contentTopics: string[];
+  /** The videos Mansi picked to feature, in her order. */
+  topVideos: { id: string; title: string }[];
+  /** Brand collaborations: starting price, final rate depends on scope. */
+  brandPricing: { startsFrom: string };
   /** Existing portfolio routes SEA may point to. Nothing else. */
   links: {
     projects: PortfolioLink;
@@ -130,6 +138,26 @@ export const profile: SeaProfile = {
     // subscribers is typed in by hand (also shown on the homepage); update both together
     youtube: { handle: "@seaci", url: "https://www.youtube.com/@seaci", subscribers: "13.8K" },
   },
+
+  channelStats: { totalViews: "2.3M+", topGeography: "India, Indonesia and more" },
+
+  contentTopics: [
+    "Scholarships such as KNB, MEXT and GKS, from applications to interviews",
+    "CVs and documents for scholarship applications",
+    "Tech, AI and building a portfolio website",
+    "Side hustles and earning money as a student",
+    "Studying abroad and personal growth",
+  ],
+
+  topVideos: [
+    { id: "W8D7pev_bQ4", title: "How I Earned Money as a Teenager (you can too)" },
+    { id: "g14Vmi5G44M", title: "How I Got $1,000 From United Nations at 19" },
+    { id: "CHvQPXzdDD8", title: "I Built a Portfolio Website That Can TALK to Recruiters!" },
+    { id: "2aPKvdiZ1DY", title: "5 New Side Hustles Beginners Can Do In 2027" },
+    { id: "ouiwoAXg01Q", title: "How I Got GKS Interview (And Why I Got Rejected)" },
+  ],
+
+  brandPricing: { startsFrom: "$100" },
 
   // Explicit .html paths work on any static preview; the live server's
   // .htaccess redirects them to the clean URLs.

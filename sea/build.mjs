@@ -43,7 +43,8 @@ const { parseLatestTechProject, TECH_PROJECTS_PAGE } = await import("./sea-proje
 
 const indexHtml = readFileSync(join(site, "index.html"), "utf8");
 const linkExists = (href) => {
-  if (/^https:\/\/www\.youtube\.com\/@seaci$/.test(href)) return true;
+  if (/^https:\/\/www\.youtube\.com\/@seaci(\/videos)?$/.test(href)) return true;
+  if (/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(href)) return true;
   if (href.startsWith("#")) return indexHtml.includes(`id="${href.slice(1)}"`);
   return existsSync(join(site, href));
 };
@@ -75,6 +76,16 @@ const expected = {
   "What is Mansi working on?": "latest-project",
   "Show me her recent work": "latest-project",
   "Which brands has she worked with?": "brands",
+  "How many subscribers does she have?": "audience",
+  "Where are her viewers from?": "audience",
+  "What are her top videos?": "top-videos",
+  "What topics does she make videos about?": "content-topics",
+  "How much do brands pay for a sponsored video?": "brand-pricing",
+  "What's the rate for a brand collaboration?": "brand-pricing",
+  "Does Mansi have a boyfriend?": "personal-relationship",
+  "How much does she earn in a month?": "personal-money",
+  "How old is she?": "personal-age",
+  "Where does she live?": "personal-private",
   "Who has Mansi worked with?": "brands",
   "Has she collaborated with any companies?": "brands",
   "": "empty",
