@@ -743,7 +743,7 @@ body {
 
 .creatives-grid {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 500px);
+  grid-template-columns: 1fr minmax(0, 580px);
   gap: 56px;
   align-items: start;
   justify-content: center;
@@ -764,7 +764,7 @@ body {
 .brand-cloud {
   list-style: none;
   position: relative;
-  height: 400px;
+  height: 360px;
 }
 
 .brand-chip {
@@ -820,7 +820,7 @@ body {
 
 .brand-logo {
   display: block;
-  height: 54px;
+  height: 42px;
   width: auto;
   border-radius: 12px;
 }
@@ -893,9 +893,9 @@ body {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
-  margin-left: auto;
+  order: 1;
 }
 
 .stat-chip {
@@ -917,6 +917,8 @@ body {
 }
 
 .stat-chip--subs {
+  order: 2;
+  margin-left: auto;
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -924,7 +926,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   padding: 9px 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -986,7 +988,7 @@ body {
   }
 
   .brand-logo {
-    height: 40px;
+    height: 34px;
     border-radius: 9px;
   }
 
