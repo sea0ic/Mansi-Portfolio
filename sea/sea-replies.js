@@ -1,0 +1,215 @@
+// SEA reply engine: local, rule-based replies built only from profile.js
+// (the compiled form of profile.ts). Nothing typed here leaves the browser:
+// no network requests, no storage, no form submission.
+
+import { profile } from "./profile.js?v=2";
+
+const L = profile.links;
+const F = profile.faqs;
+const S = profile.sampleReplies;
+
+/** @typedef {{ label: string, href: string, external?: boolean }} SeaLink */
+/** @typedef {{ intent: string, paragraphs: string[], list?: string[], links?: SeaLink[] }} SeaReply */
+
+const youtube = {
+  label: `YouTube ${profile.publicChannels.youtube.handle}`,
+  href: profile.publicChannels.youtube.url,
+  external: true,
+};
+
+// Ordered: the first matching rule wins. Privacy and identity guards come
+// first so they can never be overridden by a topic match.
+const rules = [
+  {
+    intent: "personal-data",
+    // Visitor typed something that looks like an email address or phone number.
+    test: (q, raw) =>
+      /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw) ||
+      (raw.match(/\+?\d[\d\s().-]{7,}\d/g) ?? []).some((m) => m.replace(/\D/g, "").length >= 9),
+    reply: () => ({
+      paragraphs: [
+        "Please don't share personal details with me. I don't collect, save, or send anything, so it wouldn't reach Mansi anyway.",
+        "To get in touch, use the portfolio's contact section or the consultation page.",
+      ],
+      links: [L.contact, L.consultation],
+    }),
+  },
+  {
+    intent: "identity",
+    test: (q) =>
+      /\b(are|r) (you|u) (mansi|her|real|human|a (bot|robot|person|human|ai))\b/.test(q) ||
+      /\b(who|what) (are|r) (you|u)\b/.test(q) ||
+      /\bis this (mansi|her|a bot|real)\b/.test(q) ||
+      /\b(your name|talking to mansi|am i talking)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "I'm SEA, Mansi's portfolio guide. I'm not Mansi herself.",
+        "I answer from her public portfolio profile and point you to the right part of the site. To reach Mansi directly, use the contact section.",
+      ],
+      links: [L.contact],
+    }),
+  },
+  {
+    intent: "pricing-availability",
+    test: (q) =>
+      /\b(price|pricing|cost|costs|fee|fees|rate|rates|charge|paid|pay|salary|budget|free|available|availability|when can|timezone|time zone|start date)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "I don't want to guess on that one, but I can point you to the right place.",
+        "Pricing and availability aren't in my notes. The consultation page or the contact section is the best place to ask.",
+      ],
+      links: [L.consultation, L.contact],
+    }),
+  },
+  {
+    intent: "consultation",
+    test: (q) => /\b(book|booking|consult\w*|appointment|schedul\w*|session|slot|call|meeting)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        `${F.consultation.answer} You'll find it at the link below.`,
+        "I can point you there, but I can't book, submit, or confirm anything myself.",
+      ],
+      links: [L.consultation],
+    }),
+  },
+  {
+    intent: "recruiter",
+    test: (q) => /\b(recruit\w*|hiring|hire|job|role|position|resume|cv|candidate|interview|employ\w*)\b/.test(q),
+    reply: () => ({
+      paragraphs: [S.recruiter, "For a role or interview, please reach out through the contact section."],
+      links: [L.techProjects, L.contact],
+    }),
+  },
+  {
+    intent: "collaborate",
+    test: (q) =>
+      /\b(collab\w*|partner\w*|brand|sponsor\w*|work (together|with (her|mansi))|team up|build together|my (idea|project))\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "Potentially, yes ^^ " + profile.collaboration.openTo.replace(/^Mansi is/, "She's"),
+        "Please use the portfolio's contact route and include your idea, timeline, and what you need help with.",
+      ],
+      links: [L.contact, L.consultation],
+    }),
+  },
+  {
+    intent: "contact",
+    test: (q) => /\b(contact|email|e-mail|mail|phone|number|reach|dm|message (her|mansi)|get in touch|linkedin|instagram|socials?)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "The contact section at the bottom of this page has Mansi's public contact options.",
+        "If it's about a collaboration, a short outline of your idea helps.",
+      ],
+      links: [L.contact],
+    }),
+  },
+  {
+    intent: "projects",
+    test: (q) => /\b(projects?|portfolio|work samples?|examples?|built|build|case stud\w*|github|show)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        "You can find that in the Projects section ^^ It has the latest project summaries and links.",
+        "There are tech projects and community projects, each with a page that lists more.",
+      ],
+      links: [L.techProjects, L.communityProjects, L.techProjectsPage, L.communityProjectsPage],
+    }),
+  },
+  {
+    intent: "skills",
+    test: (q) => /\b(skills?|strengths?|good at|expertise|stack|tools|capabilit\w*|speciali\w*)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["The short version is: AI prototyping, clear technical communication, and making opportunities easier to act on."],
+      list: profile.strengths,
+      links: [L.techProjects],
+    }),
+  },
+  {
+    intent: "youtube",
+    test: (q) => /\b(youtube|channel|videos?|content|seaci)\b/.test(q),
+    reply: () => ({
+      paragraphs: [
+        `Mansi makes public, student-focused content about scholarships, opportunities, and volunteering. Her YouTube channel is ${profile.publicChannels.youtube.handle}.`,
+      ],
+      links: [youtube],
+    }),
+  },
+  {
+    intent: "highlights",
+    test: (q) =>
+      /\b(scholarship|experience|background|highlights?|achiev\w*|accomplish\w*|intern\w*|milestones?|career)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Here are the highlights I can share:"],
+      list: profile.highlights,
+      links: [L.milestones, L.techProjects],
+    }),
+  },
+  {
+    intent: "working-style",
+    test: (q) => /\b(working style|work style|like to work|approach|personality|how does she work)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Her working style, in short:"],
+      list: profile.workingStyle,
+    }),
+  },
+  {
+    intent: "about",
+    test: (q) =>
+      /\bwhat (does|do) (mansi|she|her)\b.*\bdo\b/.test(q) ||
+      /\b(who is (mansi|she)|about (mansi|her)|tell me about|bio|introduce|what is (her|mansi'?s?) (job|work|role|field)|does she do)\b/.test(q),
+    reply: () => ({
+      paragraphs: [F.whatDoesMansiDo.answer, `Her headline: ${profile.identity.headline}.`],
+      links: [L.about, L.techProjects],
+    }),
+  },
+  {
+    intent: "greeting",
+    test: (q) => /^(hi|hii+|hello|hey|heya|yo|good (morning|afternoon|evening)|hola)\b/.test(q),
+    reply: () => ({ paragraphs: [S.greeting] }),
+  },
+  {
+    intent: "thanks",
+    test: (q) => /\b(thanks|thank you|thx|ty|appreciate)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Anytime ^^ For the latest details, the portfolio is the best source."],
+    }),
+  },
+];
+
+function normalise(text) {
+  return text
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[^a-z0-9@'+.\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Build SEA's reply to a visitor message.
+ * @param {string} message
+ * @returns {SeaReply}
+ */
+export function getReply(message) {
+  const raw = String(message ?? "").slice(0, 500);
+  const q = normalise(raw);
+
+  if (!q) {
+    return { intent: "empty", paragraphs: [S.greeting] };
+  }
+
+  for (const rule of rules) {
+    if (rule.test(q, raw)) {
+      return { intent: rule.intent, ...rule.reply() };
+    }
+  }
+
+  return {
+    intent: "unknown",
+    paragraphs: [S.unknown],
+    links: [L.techProjects, L.contact],
+  };
+}
+
+export const greeting = S.greeting;
+export const suggestedQuestions = profile.suggestedQuestions;
+export const widgetTitle = profile.identity.widgetTitle;

@@ -1,0 +1,747 @@
+/* ===============================
+   SEA — Mansi's portfolio assistant
+   Visual language taken from the portfolio: black night-sky ground,
+   white hairlines, white-on-black inversion on hover, round white controls
+   (like the music player's play button), Poppins + Space Grotesk.
+   z-index sits below the mobile menu (1000/1001) so the menu covers SEA.
+================================ */
+.sea-widget {
+  --sea-ink: #0b0b0e;
+  --sea-glass: rgba(10, 10, 13, 0.86);
+  --sea-line: rgba(255, 255, 255, 0.12);
+  --sea-line-strong: rgba(255, 255, 255, 0.28);
+  --sea-soft: rgba(255, 255, 255, 0.06);
+  --sea-softer: rgba(255, 255, 255, 0.035);
+  --sea-muted: rgba(255, 255, 255, 0.6);
+  --sea-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sea-radius: 24px;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  pointer-events: none;
+}
+
+.sea-widget > * {
+  pointer-events: auto;
+}
+
+.sea-widget button,
+.sea-widget input {
+  font-family: inherit;
+}
+
+.sea-widget :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.sea-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===============================
+   LOAF CAT MASCOT (inline SVG)
+   Black silhouette with a thin white outline and a faint moonlight glow,
+   so it reads on the black site without a circle around it.
+   One 16s timeline keeps expressions in sync, with soft crossfades:
+     0–38% neutral   40–54% happy ^^   56–70% neutral   72–84% wink
+================================ */
+.sea-cat {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #fff;
+}
+
+.sea-cat-body {
+  fill: #000;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.sea-cat-tail path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.sea-cat-tail-line {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 10.6;
+}
+
+.sea-cat-tail-fill {
+  stroke: #000;
+  stroke-width: 7.4;
+}
+
+.sea-cat-eye {
+  fill: #fff;
+}
+
+.sea-cat-whiskers path,
+.sea-cat-line {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sea-cat-whiskers path {
+  stroke-width: 1.1;
+  opacity: 0.9;
+}
+
+.sea-cat-line {
+  stroke-width: 1.8;
+}
+
+/* Resting state (also what reduced-motion visitors see) */
+.sea-cat-happy,
+.sea-cat-wink {
+  opacity: 0;
+}
+
+.sea-cat-all,
+.sea-cat-loaf,
+.sea-cat-eye,
+.sea-cat-glance {
+  transform-box: fill-box;
+}
+
+.sea-cat-all,
+.sea-cat-loaf {
+  transform-origin: 50% 100%;
+}
+
+.sea-cat-eye {
+  transform-origin: center;
+}
+
+/* tail pivots where it joins the body */
+.sea-cat-tail {
+  transform-box: view-box;
+  transform-origin: 73px 45px;
+}
+
+.sea-launcher-avatar .sea-cat-all   { animation: sea-bob 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+.sea-launcher-avatar .sea-cat-loaf  { animation: sea-breathe 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+.sea-launcher-avatar .sea-cat-tail  { animation: sea-tail 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+.sea-launcher-avatar .sea-cat-eye   { animation: sea-blink 16s ease-in-out infinite; }
+.sea-launcher-avatar .sea-cat-glance { animation: sea-glance 16s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.sea-launcher-avatar .sea-cat-eye-l { animation: sea-mood-neutral 16s ease-in-out infinite; }
+.sea-launcher-avatar .sea-cat-eye-r { animation: sea-mood-eye-r 16s ease-in-out infinite; }
+.sea-launcher-avatar .sea-cat-happy { animation: sea-mood-happy 16s ease-in-out infinite; }
+.sea-launcher-avatar .sea-cat-wink  { animation: sea-mood-wink 16s ease-in-out infinite; }
+
+@keyframes sea-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.6px); }
+}
+
+@keyframes sea-breathe {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.012, 1.03); }
+}
+
+@keyframes sea-tail {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* quick, eased blinks (about 0.25s each) */
+@keyframes sea-blink {
+  0%, 15%, 16.6%, 30%, 31.6%, 62%, 63.6%, 90%, 91.6%, 100% { transform: scaleY(1); }
+  15.8%, 30.8%, 62.8%, 90.8% { transform: scaleY(0.12); }
+}
+
+/* look left, back, look right, back */
+@keyframes sea-glance {
+  0%, 4%, 12%, 20%, 28%, 100% { transform: translateX(0); }
+  6%, 10% { transform: translateX(-2.2px); }
+  22%, 26% { transform: translateX(2.2px); }
+}
+
+@keyframes sea-mood-neutral {
+  0%, 38% { opacity: 1; }
+  40.5%, 53.5% { opacity: 0; }
+  56%, 100% { opacity: 1; }
+}
+
+@keyframes sea-mood-eye-r {
+  0%, 38% { opacity: 1; }
+  40.5%, 53.5% { opacity: 0; }
+  56%, 70% { opacity: 1; }
+  72.5%, 82.5% { opacity: 0; }
+  85%, 100% { opacity: 1; }
+}
+
+@keyframes sea-mood-happy {
+  0%, 38% { opacity: 0; }
+  40.5%, 53.5% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes sea-mood-wink {
+  0%, 70% { opacity: 0; }
+  72.5%, 82.5% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+/* ===============================
+   LAUNCHER (the cat itself, no circle)
+================================ */
+.sea-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sea-launcher-avatar {
+  display: block;
+  width: 96px;
+  height: 79px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+  transition: transform 0.5s var(--sea-ease), filter 0.5s ease;
+}
+
+.sea-launcher-label {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  padding: 7px 13px;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate(8px, -50%);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.5s var(--sea-ease);
+}
+
+.sea-launcher:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sea-launcher:focus-visible .sea-launcher-avatar {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+}
+
+.sea-launcher:focus-visible .sea-launcher-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: hover) {
+  .sea-launcher:hover .sea-launcher-avatar {
+    transform: translateY(-3px) scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+  }
+
+  .sea-launcher:hover .sea-launcher-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.sea-launcher:active .sea-launcher-avatar {
+  transform: scale(0.95);
+}
+
+.sea-widget.is-open .sea-launcher-label {
+  display: none;
+}
+
+.sea-widget.is-open .sea-launcher-avatar {
+  transform: scale(0.9);
+}
+
+/* ===============================
+   PANEL
+================================ */
+.sea-panel {
+  position: relative;
+  width: min(372px, calc(100vw - 48px));
+  /* viewport minus navbar (~90px) and the cat launcher stack below (~120px) */
+  height: min(500px, calc(100vh - 220px));
+  height: min(500px, calc(100dvh - 220px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sea-glass);
+  border: 1px solid var(--sea-line-strong);
+  border-radius: var(--sea-radius);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform-origin: 100% 100%;
+  animation: sea-open 0.55s var(--sea-ease) both;
+  will-change: transform, opacity;
+}
+
+/* soft moonlight wash at the top, echoing the starfield */
+.sea-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 140px;
+  background: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, 0.09), transparent 70%);
+  pointer-events: none;
+}
+
+.sea-panel[hidden] {
+  display: none;
+}
+
+.sea-panel.is-closing {
+  animation: sea-close 0.28s cubic-bezier(0.4, 0, 0.7, 0.2) both;
+  pointer-events: none;
+}
+
+@keyframes sea-open {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sea-close {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+}
+
+/* Minimize button: the only thing at the top of the panel */
+.sea-header {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.sea-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 20, 24, 0.9);
+  color: #fff;
+  border: 1px solid var(--sea-line);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.sea-close:hover,
+.sea-close:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.sea-close svg {
+  transition: transform 0.3s var(--sea-ease);
+}
+
+.sea-close:hover svg {
+  transform: translateY(1px);
+}
+
+/* Conversation */
+.sea-log {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 50px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+}
+
+.sea-log:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.sea-msg {
+  max-width: 88%;
+  padding: 9px 13px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  -webkit-user-select: text;
+  user-select: text;
+  animation: sea-msg-in 0.5s var(--sea-ease) both;
+}
+
+@keyframes sea-msg-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.sea-msg p + p {
+  margin-top: 8px;
+}
+
+.sea-msg--sea {
+  align-self: flex-start;
+  background: var(--sea-soft);
+  border: 1px solid var(--sea-line);
+  border-radius: 18px 18px 18px 6px;
+}
+
+.sea-msg--visitor {
+  align-self: flex-end;
+  background: #fff;
+  color: #0a0a0a;
+  font-weight: 500;
+  border-radius: 18px 18px 6px 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sea-msg ul {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.sea-msg li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.sea-msg li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.sea-msg li + li {
+  margin-top: 4px;
+}
+
+.sea-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.sea-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--sea-line-strong);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--sea-ease);
+}
+
+.sea-link::after {
+  content: "→";
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: transform 0.3s var(--sea-ease);
+}
+
+.sea-link[target="_blank"]::after {
+  content: "↗";
+}
+
+.sea-link:hover,
+.sea-link:focus-visible {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.sea-link:hover::after {
+  transform: translateX(2px);
+}
+
+/* Typing */
+.sea-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 16px;
+}
+
+.sea-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.35;
+  animation: sea-dot 1.3s infinite cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.sea-typing span:nth-child(2) { animation-delay: 0.15s; }
+.sea-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes sea-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+/* Suggested questions (removed after the first question) */
+.sea-suggestions[hidden] {
+  display: none !important;
+}
+
+.sea-suggestions.is-leaving {
+  animation: sea-chips-out 0.3s cubic-bezier(0.4, 0, 0.7, 0.2) both;
+  pointer-events: none;
+}
+
+@keyframes sea-chips-out {
+  to { opacity: 0; transform: translateY(6px); }
+}
+
+.sea-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px 4px;
+}
+
+.sea-chip {
+  padding: 7px 12px;
+  min-height: 32px;
+  background: var(--sea-softer);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--sea-line-strong);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--sea-ease);
+}
+
+.sea-chip:hover,
+.sea-chip:focus-visible {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  transform: translateY(-1px);
+}
+
+.sea-chip:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Question box */
+.sea-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 14px 0;
+  padding: 5px 5px 5px 16px;
+  background: var(--sea-soft);
+  border: 1px solid var(--sea-line-strong);
+  border-radius: 999px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.sea-form:focus-within {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+}
+
+.sea-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  font-size: 16px; /* 16px stops iOS zooming on focus */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.sea-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.78rem;
+}
+
+/* The ring on .sea-form shows focus for the input */
+.sea-input:focus-visible {
+  outline: none;
+}
+
+.sea-send {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.3s var(--sea-ease), opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sea-send:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.sea-send:active {
+  transform: scale(0.94);
+}
+
+/* Visual hint only: dimmed while the box is empty */
+.sea-input:placeholder-shown + .sea-send {
+  opacity: 0.45;
+}
+
+.sea-note {
+  padding: 9px 16px 13px;
+  font-size: 0.64rem;
+  letter-spacing: 0.3px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .sea-widget {
+    right: 16px;
+    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .sea-widget {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .sea-launcher-avatar {
+    width: 80px;
+    height: 66px;
+  }
+
+  /* Compact sheet: leaves the top of the page visible */
+  .sea-panel {
+    width: 100%;
+    height: min(440px, calc(100vh - 190px));
+    height: min(440px, calc(100dvh - 190px));
+    --sea-radius: 22px;
+  }
+
+  .sea-log {
+    padding: 46px 12px 10px;
+  }
+
+  .sea-msg {
+    max-width: 92%;
+    font-size: 0.76rem;
+  }
+
+  /* One swipeable row of suggestions to save height */
+  .sea-suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px 12px 4px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+
+  .sea-suggestions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sea-chip {
+    flex-shrink: 0;
+  }
+
+  .sea-form {
+    margin: 8px 12px 0;
+  }
+
+  .sea-note {
+    padding: 7px 12px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-widget *,
+  .sea-widget *::before,
+  .sea-widget *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sea-launcher:hover .sea-launcher-avatar,
+  .sea-chip:hover,
+  .sea-send:hover {
+    transform: none;
+  }
+}
