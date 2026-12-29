@@ -764,7 +764,7 @@ body {
 .brand-cloud {
   list-style: none;
   position: relative;
-  height: 360px;
+  height: 400px;
 }
 
 .brand-chip {
@@ -820,7 +820,7 @@ body {
 
 .brand-logo {
   display: block;
-  height: 42px;
+  height: 54px;
   width: auto;
   border-radius: 12px;
 }
@@ -976,7 +976,7 @@ body {
   }
 
   .brand-cloud {
-    height: 270px;
+    height: 290px;
   }
 
   .brand-chip {
@@ -988,7 +988,7 @@ body {
   }
 
   .brand-logo {
-    height: 34px;
+    height: 42px;
     border-radius: 9px;
   }
 
