@@ -113,15 +113,7 @@ body {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 2px;
-  cursor: pointer;
-  animation: shake 3s ease-in-out infinite;
-  transition: transform 0.3s ease;
-}
-
-@keyframes shake {
-  0%, 100% { transform: rotate(0deg); }
-  10%, 30%, 50%, 70%, 90% { transform: rotate(-3deg); }
-  20%, 40%, 60%, 80% { transform: rotate(3deg); }
+  cursor: default;
 }
 
 .logo:hover {
@@ -136,16 +128,6 @@ body {
   transform: translateY(-50%);
   display: flex;
   gap: 15px;
-  margin-left: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease, margin-left 0.3s ease;
-}
-
-.logo-container:hover .social-links,
-.logo-container.locked .social-links {
-  opacity: 1;
-  pointer-events: all;
   margin-left: 25px;
 }
 
@@ -233,15 +215,17 @@ body {
 /* "Work with me": outlined call to action */
 .nav-dropdown--cta .nav-dropdown-toggle {
   padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+  font-weight: 600;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .nav-dropdown--cta .nav-dropdown-toggle:hover,
 .nav-dropdown--cta.open .nav-dropdown-toggle {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
 }
 
 .nav-dropdown-menu {
@@ -1035,6 +1019,23 @@ body {
    TABLET RESPONSIVE (768px - 1024px)
 ================================ */
 @media (max-width: 1024px) {
+  /* Room for the always-visible social icons beside the logo */
+  .navbar {
+    padding: 20px 24px;
+  }
+
+  .nav-menu {
+    gap: 24px;
+  }
+
+  .social-links {
+    gap: 10px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+  }
   .about-container {
     grid-template-columns: 1fr 350px 1fr;
     gap: 2rem;
@@ -1104,10 +1105,14 @@ body {
     color: #fff;
   }
 
+  .nav-dropdown--cta .nav-dropdown-toggle,
   .nav-dropdown--cta .nav-dropdown-toggle:hover,
   .nav-dropdown--cta.open .nav-dropdown-toggle {
-    background: none;
-    color: #fff;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    background: #fff;
+    color: #000;
+    box-shadow: none;
   }
 
   .nav-dropdown-menu,
@@ -1256,24 +1261,22 @@ body {
     min-width: 140px;
   }
 
-  /* Social Links - Keep hidden on mobile by default, click to show */
-.social-links {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  opacity: 0;
-  pointer-events: none;
-  margin-left: 10px;
-  flex-direction: row;
-  transition: opacity 0.3s ease, margin-left 0.3s ease;
-}
+  /* Social Links - always visible; smaller so they clear the menu button */
+  .social-links {
+    margin-left: 14px;
+    gap: 8px;
+    flex-direction: row;
+  }
 
-  .logo-container.locked .social-links {
-  opacity: 1;
-  pointer-events: all;
-  margin-left: 15px;
-}
+  .social-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-icon svg {
+    width: 16px;
+    height: 16px;
+  }
 
   .logo-container {
     display: flex;
@@ -1377,10 +1380,6 @@ body {
   }
 
   .scroll-indicator {
-    animation: none;
-  }
-
-  .logo {
     animation: none;
   }
 }
