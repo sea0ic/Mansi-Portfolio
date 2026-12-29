@@ -54,6 +54,13 @@ export interface SeaProfile {
   topVideos: { id: string; title: string }[];
   /** Brand collaborations: starting price, final rate depends on scope. */
   brandPricing: { startsFrom: string };
+  /** Tech projects, as listed on the Tech Projects page (newest first). */
+  techProjectNames: { title: string; summary: string }[];
+  /** Community and social projects, as listed on the Community page. */
+  communityProjects: { title: string; summary: string }[];
+  /** Recent roles and milestones, as shown on the homepage timeline (newest first). */
+  recentRoles: { role: string; organisation: string; when: string }[];
+  education: string;
   /** Existing portfolio routes SEA may point to. Nothing else. */
   links: {
     projects: PortfolioLink;
@@ -158,6 +165,31 @@ export const profile: SeaProfile = {
   ],
 
   brandPricing: { startsFrom: "$100" },
+
+  techProjectNames: [
+    { title: "BuyerShield AI for IndiaMart", summary: "" },
+    { title: "Uniqlo Indonesia: Does Premium-Only Distribution Still Make Sense?", summary: "" },
+    { title: "DineFlow DBMS", summary: "" },
+  ],
+
+  communityProjects: [
+    { title: "Sonderia", summary: "a global citizenship education project funded by UNESCO APCEIU" },
+    { title: "Lions Club Initiatives", summary: "local community service and impact projects" },
+    { title: "Speaker & Panelist", summary: "public talks and discussions" },
+    { title: "Volunteering for education", summary: "volunteer support for education-focused projects" },
+    { title: "Conferences & Forums", summary: "engagement with international conferences and youth forums" },
+    { title: "Cultural Immersion Programs", summary: "cross-cultural learning and cultural exchange" },
+  ],
+
+  recentRoles: [
+    { role: "AI Engineer Intern", organisation: "AI TopTrends, Surabaya", when: "since September 2026, ongoing" },
+    { role: "IT Coordinator", organisation: "Lions Clubs International, District 307 C", when: "July 2026" },
+    { role: "Youth Mentor", organisation: "Youth Break the Boundaries", when: "October 2025, 6 months" },
+    { role: "Marketing Coordinator", organisation: "Lions Clubs International, District 307 B2", when: "August 2025, 1 year" },
+    { role: "President", organisation: "Lions Club Surabaya Wijaya", when: "January 2025, 2 years" },
+  ],
+
+  education: "She started her undergraduate studies in Informatics Engineering in September 2024.",
 
   // Explicit .html paths work on any static preview; the live server's
   // .htaccess redirects them to the clean URLs.

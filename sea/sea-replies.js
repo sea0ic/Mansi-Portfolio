@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=13";
+import { profile } from "./profile.js?v=14";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -152,7 +152,7 @@ const rules = [
   {
     intent: "content-topics",
     test: (q) =>
-      /\b(topics?|what (kind of )?(content|videos?)|videos? about|content about|her content|your content|what (does|do) (she|mansi|her videos|her content) (make|post|create|talk|cover))\b/.test(q),
+      /\b(topics?|what (kind of )?(content|videos?)|videos? about|content about|(her|your|mansi's) (videos?|content)|what (does|do) (she|mansi|her videos|her content) (make|post|create|talk|cover))\b/.test(q),
     reply: () => ({
       paragraphs: ["Her videos are mostly tech and education for students, covering:"],
       list: profile.contentTopics,
@@ -168,6 +168,46 @@ const rules = [
         "I can point you there, but I can't book, submit, or confirm anything myself.",
       ],
       links: [L.consultation],
+    }),
+  },
+  {
+    intent: "community-projects",
+    // Social/community terms, plus a project-ish word, or a name from the Community page.
+    // Social-media and channel questions are left to the contact and YouTube answers.
+    test: (q) => {
+      if (/\b(social media|instagram|linkedin|tiktok|twitter|youtube|socials)\b/.test(q)) return false;
+      const term = /\b(social|community|volunteer\w*|lions?|sonderia|cultural|conferences?|speakers?|panelists?|speaking|outreach|charity|youth forums?)\b/.test(q);
+      const work = /\b(projects?|work|worked|initiatives?|programs?|programmes?|activities|involved|involvement|done|do|did|led|lead|events?|impact|service|talks?|forums?)\b/.test(q);
+      const direct = /\b(sonderia|speakers?|panelists?|social impact|community work|volunteer\w*)\b/.test(q);
+      return term && (work || direct) || direct;
+    },
+    reply: () => ({
+      paragraphs: ["She has worked on several community and social projects, including:"],
+      list: profile.communityProjects.map((p) => `${p.title}: ${p.summary}`),
+      links: [L.communityProjectsPage],
+    }),
+  },
+  {
+    intent: "milestones",
+    test: (q) =>
+      /\b(milestones?|timeline|president|appointed|coordinator|mentor|mentorship)\b/.test(q) ||
+      /\b(current(ly)?|now|present)\b[\w\s]*\b(job|role|work|position|intern|doing)\b/.test(q) ||
+      /\bwhere (does|did) she (work|intern)\b/.test(q),
+    reply: () => ({
+      paragraphs: ["Her recent roles, newest first:"],
+      list: profile.recentRoles.map((r) => `${r.role}${r.organisation ? ", " + r.organisation : ""} (${r.when})`),
+      links: [L.milestones],
+    }),
+  },
+  {
+    intent: "education",
+    test: (q) =>
+      /\b(education|university|degree|studied|study|studies|school|college|informatics|undergraduate)\b/.test(q) ||
+      /\bwhere (did|does) (she|mansi) (study|go)\b/.test(q) ||
+      /\bis (she|mansi) a student\b/.test(q),
+    reply: () => ({
+      paragraphs: [profile.education],
+      links: [L.milestones],
     }),
   },
   {
@@ -210,7 +250,7 @@ const rules = [
   },
   {
     intent: "contact",
-    test: (q) => /\b(contact|email|e-mail|mail|phone|number|reach|dm|message (her|mansi)|get in touch|linkedin|instagram|socials?)\b/.test(q),
+    test: (q) => /\b(contact|email|e-mail|mail|phone number|contact number|reach (her|mansi|out)|dm|message (her|mansi)|get in touch|linkedin|instagram|socials?)\b/.test(q),
     reply: () => ({
       paragraphs: [
         "The contact section at the bottom of this page has Mansi's public contact options.",
@@ -224,10 +264,10 @@ const rules = [
     test: (q) => /\b(projects?|portfolio|work samples?|examples?|built|build|case stud\w*|github|show)\b/.test(q),
     reply: () => ({
       paragraphs: [
-        "You can find that in the Projects section ^^ Each project has a short summary and a link to the full project.",
-        "Her tech projects come first, with her community work alongside.",
+        "Her tech projects include " + profile.techProjectNames.map((p) => p.title).join(", ") + ".",
+        "Her community and social projects are listed on the Community page ^^",
       ],
-      links: [L.techProjects, L.communityProjects, L.techProjectsPage, L.communityProjectsPage],
+      links: [L.techProjectsPage, L.communityProjectsPage],
     }),
   },
   {
