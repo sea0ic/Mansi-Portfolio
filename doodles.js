@@ -1,12 +1,12 @@
 // ===============================
 // CREATIVES DOODLES
-// Tiny line doodles (music, code, coffee...) drifting along the left and
-// right edges of the Creatives section. Purely decorative: aria-hidden,
+// Tiny line doodles (music, code, coffee...) drifting in the bands to the
+// left and right of the "CREATIVES" title. Purely decorative: aria-hidden,
 // not clickable, and still (no motion) when the visitor prefers reduced motion.
 // ===============================
 (function () {
   const section = document.querySelector('.creatives-section');
-  if (!section) return;
+  if (!section || !section.querySelector('.doodle-band')) return;
 
   // 24x24 line drawings
   const shapes = [
@@ -28,28 +28,28 @@
   let seed = 7;
   const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-  const layer = document.createElement('div');
-  layer.className = 'doodle-layer';
-  layer.setAttribute('aria-hidden', 'true');
+  // Fill the two bands either side of the "CREATIVES" title, spread out
+  // horizontally: a loose grid of cells with a random jitter inside each.
+  const mobile = window.innerWidth <= 768;
+  const cols = mobile ? 4 : 10;
+  const rows = mobile ? 2 : 3;
 
-  const perSide = window.innerWidth <= 768 ? 6 : 14;
-  ['left', 'right'].forEach((side) => {
-    for (let i = 0; i < perSide; i++) {
-      const d = shapes[Math.floor(rand() * shapes.length)];
-      const el = document.createElement('span');
-      el.className = 'doodle';
-      el.style.setProperty('--x', (rand() * 3.2 + 0.3).toFixed(1) + '%');
-      el.style.setProperty('--y', ((i + rand() * 0.8) / perSide * 96 + 1).toFixed(1) + '%');
-      el.style.setProperty('--size', Math.round(12 + rand() * 10) + 'px');
-      el.style.setProperty('--rot', Math.round(rand() * 50 - 25) + 'deg');
-      el.style.setProperty('--dur', (6 + rand() * 7).toFixed(1) + 's');
-      el.style.setProperty('--delay', (-rand() * 8).toFixed(1) + 's');
-      el.style.setProperty('--alpha', (0.22 + rand() * 0.22).toFixed(2));
-      el.style[side] = 'var(--x)';
-      el.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
-      layer.appendChild(el);
+  section.querySelectorAll('.doodle-band').forEach((band) => {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const d = shapes[Math.floor(rand() * shapes.length)];
+        const el = document.createElement('span');
+        el.className = 'doodle';
+        el.style.left = ((c + 0.1 + rand() * 0.7) / cols * 100).toFixed(1) + '%';
+        el.style.top = ((r + 0.05 + rand() * 0.6) / rows * 100).toFixed(1) + '%';
+        el.style.setProperty('--size', Math.round((mobile ? 12 : 15) + rand() * 9) + 'px');
+        el.style.setProperty('--rot', Math.round(rand() * 50 - 25) + 'deg');
+        el.style.setProperty('--dur', (5 + rand() * 6).toFixed(1) + 's');
+        el.style.setProperty('--delay', (-rand() * 8).toFixed(1) + 's');
+        el.style.setProperty('--alpha', (0.45 + rand() * 0.35).toFixed(2));
+        el.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+        band.appendChild(el);
+      }
     }
   });
-
-  section.prepend(layer);
 })();

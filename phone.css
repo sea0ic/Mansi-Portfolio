@@ -689,27 +689,33 @@ body {
 ================================ */
 .creatives-section {
   min-height: auto;
-  position: relative;
-  isolation: isolate;
+  padding-top: 50px;
+  padding-bottom: 50px;
 }
 
-.creatives-section > :not(.doodle-layer) {
-  position: relative;
-  z-index: 1;
+/* title row: doodle band | CREATIVES | doodle band */
+.creatives-header {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  margin-bottom: 28px;
 }
 
-/* tiny drifting line doodles on the left and right edges (doodles.js) */
-.doodle-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+.creatives-header .section-title {
+  flex: none;
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.doodle-band {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   pointer-events: none;
 }
 
 .doodle {
   position: absolute;
-  top: var(--y);
   width: var(--size);
   height: var(--size);
   color: #fff;
@@ -724,29 +730,33 @@ body {
   height: 100%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* drift sideways, with a little bob */
 @keyframes doodle-drift {
-  from { transform: translate(0, 0) rotate(var(--rot)); }
-  to   { transform: translate(6px, -14px) rotate(calc(var(--rot) + 12deg)); }
+  from { transform: translate(-8px, 0) rotate(var(--rot)); }
+  to   { transform: translate(10px, -6px) rotate(calc(var(--rot) + 12deg)); }
 }
 
 .creatives-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 60px;
-  align-items: center;
+  grid-template-columns: 1fr minmax(0, 500px);
+  gap: 56px;
+  align-items: start;
+  justify-content: center;
 }
 
+/* sits level with the top of the video card */
 .creatives-label {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  line-height: 1.2;
   margin-bottom: 10px;
 }
 
@@ -754,7 +764,7 @@ body {
 .brand-cloud {
   list-style: none;
   position: relative;
-  height: 360px;
+  height: 400px;
 }
 
 .brand-chip {
@@ -788,25 +798,36 @@ body {
 
 /* logo cards: the image carries its own brand background */
 .brand-chip--logo {
-  padding: 0;
-  overflow: hidden;
-  border-radius: 14px;
-  border-color: rgba(255, 255, 255, 0.18);
+  padding: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 22px rgba(255, 255, 255, 0.22),
+    0 0 60px rgba(255, 255, 255, 0.08),
+    0 14px 40px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .brand-chip--logo:hover {
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, 0.4),
+    0 0 80px rgba(255, 255, 255, 0.14),
+    0 14px 40px rgba(0, 0, 0, 0.55);
 }
 
 .brand-logo {
   display: block;
-  height: 56px;
+  height: 54px;
   width: auto;
+  border-radius: 12px;
 }
 
-.brand-chip--1 { top: 2%;  left: 2%;   --tilt: -6deg; --float: 6.5s; }
-.brand-chip--2 { top: 26%; right: 2%;  --tilt: 5deg;  --float: 7.5s; --delay: -2s; }
-.brand-chip--3 { top: 52%; left: 10%;  --tilt: -3deg; --float: 5.5s; --delay: -4s; }
+.brand-chip--1 { top: 4%;  left: 3%;   --tilt: -6deg; --float: 6.5s; }
+.brand-chip--2 { top: 28%; right: 3%;  --tilt: 5deg;  --float: 7.5s; --delay: -2s; }
+.brand-chip--3 { top: 53%; left: 10%;  --tilt: -3deg; --float: 5.5s; --delay: -4s; }
 .brand-chip--4 { top: 76%; right: 12%; --tilt: 4deg;  --float: 7s;   --delay: -1s; }
 
 @keyframes brand-float {
@@ -822,8 +843,8 @@ body {
 .video-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px;
+  gap: 11px;
+  padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.03);
@@ -850,7 +871,7 @@ body {
 
 .video-title {
   padding: 0 4px;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.3px;
@@ -862,7 +883,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
@@ -881,10 +902,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 9px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   letter-spacing: 0.4px;
   color: rgba(255, 255, 255, 0.7);
   white-space: nowrap;
@@ -905,10 +926,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 9px 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   letter-spacing: 0.5px;
   color: rgba(255, 255, 255, 0.75);
 }
@@ -931,10 +952,21 @@ body {
   box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
 }
 
+@media (max-width: 1024px) and (min-width: 769px) {
+  .creatives-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
 @media (max-width: 768px) {
   .creatives-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
+  }
+
+  .creatives-header {
+    gap: 12px;
   }
 
   .creatives-video {
@@ -954,11 +986,13 @@ body {
   }
 
   .brand-logo {
-    height: 42px;
+    height: 40px;
+    border-radius: 9px;
   }
 
   .brand-chip--logo {
-    border-radius: 11px;
+    padding: 4px;
+    border-radius: 13px;
   }
 }
 
