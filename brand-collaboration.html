@@ -8,9 +8,11 @@
   <link rel="icon" href="/favicon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="brand.css?v=1">
+  <link rel="stylesheet" href="brand.css?v=2">
 </head>
 <body>
+
+  <canvas id="starfield"></canvas>
 
   <nav class="top-nav">
     <a href="index" class="nav-logo" aria-label="Home">MB</a>
@@ -29,68 +31,120 @@
       <a class="btn btn-solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mansibhavsar.info@gmail.com&amp;su=Brand%20partnership%20enquiry" target="_blank" rel="noopener">Start a partnership</a>
     </section>
 
-    <section class="block" aria-labelledby="audience-title">
-      <h2 id="audience-title" class="block-title">The audience</h2>
-      <p class="block-intro">Students and early-career builders who watch to learn tech skills, follow scholarships and find opportunities.</p>
+    <section class="block block--audience" aria-labelledby="audience-title">
+      <p class="eyebrow">The audience</p>
+      <h2 id="audience-title" class="block-title">Who's watching</h2>
       <ul class="stats">
-        <li><span class="stat-value">13.8K</span><span class="stat-label">Subscribers</span></li>
-        <li><span class="stat-value">1.6M</span><span class="stat-label">Views</span></li>
-        <li><span class="stat-value">21K</span><span class="stat-label">Likes</span></li>
-        <li><span class="stat-value">917</span><span class="stat-label">Comments</span></li>
+        <li class="stat">
+          <span class="stat-value">13.8K</span>
+          <span class="stat-label">Subscribers</span>
+        </li>
+        <li class="stat">
+          <span class="stat-value">2.3M+</span>
+          <span class="stat-label">Total views</span>
+        </li>
+        <li class="stat stat--geo">
+          <span class="stat-label">Top geography</span>
+          <span class="geo-chips">
+            <span class="geo-chip">India</span>
+            <span class="geo-chip">Indonesia</span>
+            <span class="geo-chip geo-chip--more">&amp; more</span>
+          </span>
+        </li>
       </ul>
       <p class="source"><a href="https://www.youtube.com/@seaci" target="_blank" rel="noopener">Watch on YouTube →</a></p>
     </section>
 
-    <section class="block" aria-labelledby="brands-title">
-      <h2 id="brands-title" class="block-title">Brands I've worked with</h2>
-      <ul class="brand-grid">
-        <li class="brand-tile"><img src="images/brands/hostinger.png" alt="Hostinger" loading="lazy" width="372" height="106"></li>
-        <li class="brand-tile"><img src="images/brands/superprofile.png" alt="SuperProfile" loading="lazy" width="569" height="152"></li>
-        <li class="brand-tile"><img src="images/brands/socra.png" alt="Socra AI" loading="lazy" width="148" height="54"></li>
-        <li class="brand-tile"><img src="images/brands/eutrain.png" alt="eutrain" loading="lazy" width="713" height="197"></li>
+    <section class="block" aria-labelledby="videos-title">
+      <p class="eyebrow">On YouTube</p>
+      <h2 id="videos-title" class="block-title">Explore top videos</h2>
+      <ul class="video-grid">
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=La8nxaI0bxk" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/La8nxaI0bxk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">How to build your personal brand in 2026</span>
+            </a>
+          </li>
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=VIyuiSc_P-0" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/VIyuiSc_P-0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">How to Prepare for KNB Scholarship Interview &amp; Exam 2026 🇮🇩</span>
+            </a>
+          </li>
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=TTnDGu2QPtw" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/TTnDGu2QPtw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">IMPORTANT UPDATE 🚨 KNB Scholarship 2027 | New Documents You MUST Submit 🇮🇩</span>
+            </a>
+          </li>
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=awYBJU7R8zg" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/awYBJU7R8zg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">How to write a CV for your scholarship application? (KNB scholarship - 2027)</span>
+            </a>
+          </li>
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=3UGIxxuuIxI" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/3UGIxxuuIxI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">Reviewing your CV for the KNB Government Scholarship 2027 (Bachelors)</span>
+            </a>
+          </li>
+          <li class="video-item">
+            <a class="video-card" href="https://www.youtube.com/watch?v=CpxU54l0dYo" target="_blank" rel="noopener">
+              <span class="video-thumb"><img src="https://i.ytimg.com/vi/CpxU54l0dYo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+              <span class="video-title">How I&#x27;m Preparing for TOEFL Again (as an Indian Student Abroad)</span>
+            </a>
+          </li>
       </ul>
+      <p class="source"><a href="https://www.youtube.com/@seaci/videos" target="_blank" rel="noopener">See all videos →</a></p>
+    </section>
+
+    <section class="block" aria-labelledby="brands-title">
+      <p class="eyebrow">Brand partnerships</p>
+      <h2 id="brands-title" class="block-title">Brands I've worked with</h2>
+      <div class="marquee" role="region" aria-label="Brands I've worked with">
+        <ul class="marquee-track">
+            <li class="brand-tile"><img src="images/brands/hostinger.png" alt="Hostinger" loading="lazy" width="372" height="106"></li>
+            <li class="brand-tile"><img src="images/brands/superprofile.png" alt="SuperProfile" loading="lazy" width="569" height="152"></li>
+            <li class="brand-tile"><img src="images/brands/socra.png" alt="Socra AI" loading="lazy" width="148" height="54"></li>
+            <li class="brand-tile"><img src="images/brands/eutrain.png" alt="eutrain" loading="lazy" width="713" height="197"></li>
+            <li class="brand-tile"><img src="images/brands/hostinger.png" alt="" aria-hidden="true" tabindex="-1" loading="lazy" width="372" height="106"></li>
+            <li class="brand-tile"><img src="images/brands/superprofile.png" alt="" aria-hidden="true" tabindex="-1" loading="lazy" width="569" height="152"></li>
+            <li class="brand-tile"><img src="images/brands/socra.png" alt="" aria-hidden="true" tabindex="-1" loading="lazy" width="148" height="54"></li>
+            <li class="brand-tile"><img src="images/brands/eutrain.png" alt="" aria-hidden="true" tabindex="-1" loading="lazy" width="713" height="197"></li>
+        </ul>
+      </div>
     </section>
 
     <section class="block" aria-labelledby="formats-title">
-      <h2 id="formats-title" class="block-title">What we can make together</h2>
+      <p class="eyebrow">Formats</p>
+      <h2 id="formats-title" class="block-title">What We Can Make Together</h2>
+      <p class="price-pill">Pricing starts from $100</p>
       <div class="cards">
         <article class="card">
+          <span class="card-num">01</span>
           <h3>Dedicated video</h3>
           <p>A full video about your product, built around how students would actually use it.</p>
         </article>
         <article class="card">
+          <span class="card-num">02</span>
           <h3>Integrated segment</h3>
           <p>Your brand woven naturally into a tutorial or guide that already fits the channel.</p>
         </article>
         <article class="card">
+          <span class="card-num">03</span>
           <h3>Tutorial and how-to</h3>
           <p>Step-by-step content that shows your product working in a real project.</p>
         </article>
         <article class="card">
+          <span class="card-num">04</span>
           <h3>Short-form clips</h3>
           <p>Vertical clips for short-form platforms, cut from the main video or made on their own.</p>
         </article>
       </div>
-    </section>
-
-    <section class="block" aria-labelledby="how-title">
-      <h2 id="how-title" class="block-title">How it works</h2>
-      <ol class="steps">
-        <li><span class="step-num">1</span><div><h3>Share your idea</h3><p>Tell me about your brand, your goal and your timeline.</p></div></li>
-        <li><span class="step-num">2</span><div><h3>Get a proposal</h3><p>I reply with a plan, the format and a clear scope.</p></div></li>
-        <li><span class="step-num">3</span><div><h3>Create and publish</h3><p>We agree on the details, I make the content and we publish it together.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="block block-rates" aria-labelledby="rates-title">
-      <h2 id="rates-title" class="block-title">Rates</h2>
-      <p>Rates depend on the format, scope and timeline. Send your brief and I'll reply with a tailored proposal.</p>
-    </section>
-
-    <section class="cta" aria-labelledby="cta-title">
-      <h2 id="cta-title">Let's build something together</h2>
-      <p>Send a short outline of your idea. It opens a pre-filled email to me.</p>
-      <a class="btn btn-solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mansibhavsar.info@gmail.com&amp;su=Brand%20partnership%20enquiry&amp;body=Hi%20Mansi%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20partnership.%0A%0ABrand%3A%0AIdea%3A%0ATimeline%3A%0A" target="_blank" rel="noopener">Start a partnership</a>
+      <div class="discuss">
+        <a class="btn btn-solid btn-lg" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mansibhavsar.info@gmail.com&amp;su=Brand%20partnership%20enquiry&amp;body=Hi%20Mansi%2C%0A%0AI%27d%20like%20to%20discuss%20a%20partnership.%0A%0ABrand%3A%0AIdea%3A%0ATimeline%3A%0ABudget%3A%0A" target="_blank" rel="noopener">Discuss Now</a>
+      </div>
     </section>
   </main>
 
@@ -98,5 +152,6 @@
     <p>&copy; 2026 Mansi Bhavsar. All rights reserved. · <a href="index">Back to home</a></p>
   </footer>
 
+  <script src="starfield.js?v=1"></script>
 </body>
 </html>
