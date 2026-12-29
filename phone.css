@@ -743,11 +743,21 @@ body {
   white-space: nowrap;
 }
 
+/* logo cards: the image carries its own brand background */
+.brand-chip--logo {
+  padding: 0;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.brand-chip--logo:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
 .brand-logo {
   display: block;
-  max-height: 42px;
-  max-width: 180px;
-  object-fit: contain;
+  height: 56px;
+  width: auto;
 }
 
 .brand-chip--1 { top: 6%;  left: 2%;  --tilt: -6deg; --float: 6.5s; }
@@ -787,10 +797,22 @@ body {
   color: rgba(255, 255, 255, 0.65);
 }
 
-.creatives-video figcaption a {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* "YouTube" as a small white button inside the caption */
+.creatives-video figcaption .yt-btn {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 12px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.creatives-video figcaption .yt-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
 }
 
 @media (max-width: 768px) {
@@ -809,6 +831,14 @@ body {
 
   .brand-chip {
     padding: 14px 20px;
+  }
+
+  .brand-chip--logo {
+    padding: 0;
+  }
+
+  .brand-logo {
+    height: 44px;
   }
 }
 
