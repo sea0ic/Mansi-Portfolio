@@ -38,6 +38,8 @@
                          
                        
                       
+                                                                             
+                             
                   
                    
                           
@@ -54,6 +56,7 @@
                                          
                          
                               
+                             
                            
                                 
     
@@ -114,6 +117,8 @@ export const profile             = {
     "Researching scholarship and volunteering opportunities",
   ],
 
+  brandsWorkedWith: ["Hostinger", "superprofile.bio", "AI Tutor Santa"],
+
   collaboration: {
     openTo:
       "Mansi is open to thoughtful collaborations, relevant brand partnerships, and projects aligned with AI, education, opportunities, or useful technology.",
@@ -135,6 +140,7 @@ export const profile             = {
     communityProjectsPage: { label: "All community projects", href: "socialPro.html" },
     about: { label: "About", href: "#about" },
     milestones: { label: "Milestones", href: "#milestones" },
+    creatives: { label: "Creatives", href: "#creatives" },
     contact: { label: "Contact section", href: "#contact" },
     consultation: { label: "Consultation page", href: "scholarship/consultation.html" },
   },

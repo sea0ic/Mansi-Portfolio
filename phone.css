@@ -685,6 +685,140 @@ body {
 }
 
 /* ===============================
+   CREATIVES (brands + YouTube video)
+================================ */
+.creatives-section {
+  min-height: auto;
+}
+
+.creatives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.creatives-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+/* loosely scattered, gently floating brand badges */
+.brand-cloud {
+  list-style: none;
+  position: relative;
+  height: 320px;
+}
+
+.brand-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  transform: rotate(var(--tilt, 0deg));
+  animation: brand-float var(--float, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.brand-chip:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.brand-name {
+  font-family: 'Space Grotesk', 'Poppins', sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  display: block;
+  max-height: 42px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.brand-chip--1 { top: 6%;  left: 2%;  --tilt: -6deg; --float: 6.5s; }
+.brand-chip--2 { top: 38%; right: 2%; --tilt: 5deg;  --float: 7.5s; --delay: -2s; }
+.brand-chip--3 { top: 70%; left: 12%; --tilt: -2deg; --float: 5.5s; --delay: -4s; }
+
+@keyframes brand-float {
+  from { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  to   { transform: translateY(-12px) rotate(calc(var(--tilt, 0deg) * -0.4)); }
+}
+
+.creatives-video {
+  margin: 0;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.creatives-video figcaption {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.creatives-video figcaption a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .creatives-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .creatives-video {
+    order: -1;
+  }
+
+  .brand-cloud {
+    height: 230px;
+  }
+
+  .brand-chip {
+    padding: 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-chip {
+    animation: none;
+  }
+}
+
+/* ===============================
    PROJECTS GRID
 ================================ */
 .projects-grid {

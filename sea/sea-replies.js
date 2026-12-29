@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=6";
+import { profile } from "./profile.js?v=7";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -92,6 +92,24 @@ const rules = [
       paragraphs: [S.recruiter, "For roles or interviews, the contact section is the best way to reach her."],
       links: [L.techProjects, L.contact],
     }),
+  },
+  {
+    intent: "brands",
+    test: (q) =>
+      /\b(brands?|companies|sponsors?)\b[\w\s']*\b(worked|work|partnered|collaborated)\b/.test(q) ||
+      /\b(worked|partnered|collaborated) with\b[\w\s']*\b(brands?|companies|sponsors?)\b/.test(q) ||
+      /\bwho has (she|mansi) worked with\b/.test(q),
+    reply: () => {
+      const b = profile.brandsWorkedWith;
+      const list = b.length > 1 ? `${b.slice(0, -1).join(", ")} and ${b.at(-1)}` : b[0];
+      return {
+        paragraphs: [
+          `She has worked with ${list}.`,
+          "Interested in a brand partnership? Use “Work with me” in the menu at the top ;)",
+        ],
+        links: [L.creatives, L.contact],
+      };
+    },
   },
   {
     intent: "collaborate",

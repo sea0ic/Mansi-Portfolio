@@ -74,6 +74,9 @@ const expected = {
   "What's her newest project?": "latest-project",
   "What is Mansi working on?": "latest-project",
   "Show me her recent work": "latest-project",
+  "Which brands has she worked with?": "brands",
+  "Who has Mansi worked with?": "brands",
+  "Has she collaborated with any companies?": "brands",
   "": "empty",
 };
 

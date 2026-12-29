@@ -37,6 +37,8 @@ export interface SeaProfile {
   workingStyle: string[];
   highlights: string[];
   strengths: string[];
+  /** Brands Mansi has worked with, as listed on the homepage (Creatives). */
+  brandsWorkedWith: string[];
   collaboration: {
     openTo: string;
     howToReachOut: string;
@@ -53,6 +55,7 @@ export interface SeaProfile {
     communityProjectsPage: PortfolioLink;
     about: PortfolioLink;
     milestones: PortfolioLink;
+    creatives: PortfolioLink;
     contact: PortfolioLink;
     consultation: PortfolioLink;
   };
@@ -113,6 +116,8 @@ export const profile: SeaProfile = {
     "Researching scholarship and volunteering opportunities",
   ],
 
+  brandsWorkedWith: ["Hostinger", "superprofile.bio", "AI Tutor Santa"],
+
   collaboration: {
     openTo:
       "Mansi is open to thoughtful collaborations, relevant brand partnerships, and projects aligned with AI, education, opportunities, or useful technology.",
@@ -134,6 +139,7 @@ export const profile: SeaProfile = {
     communityProjectsPage: { label: "All community projects", href: "socialPro.html" },
     about: { label: "About", href: "#about" },
     milestones: { label: "Milestones", href: "#milestones" },
+    creatives: { label: "Creatives", href: "#creatives" },
     contact: { label: "Contact section", href: "#contact" },
     consultation: { label: "Consultation page", href: "scholarship/consultation.html" },
   },
