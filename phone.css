@@ -689,6 +689,49 @@ body {
 ================================ */
 .creatives-section {
   min-height: auto;
+  position: relative;
+  isolation: isolate;
+}
+
+.creatives-section > :not(.doodle-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* tiny drifting line doodles on the left and right edges (doodles.js) */
+.doodle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.doodle {
+  position: absolute;
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  color: #fff;
+  opacity: var(--alpha);
+  transform: rotate(var(--rot));
+  animation: doodle-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.doodle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes doodle-drift {
+  from { transform: translate(0, 0) rotate(var(--rot)); }
+  to   { transform: translate(6px, -14px) rotate(calc(var(--rot) + 12deg)); }
 }
 
 .creatives-grid {
@@ -775,12 +818,25 @@ body {
   margin: 0;
 }
 
+/* one rounded box: video, title, stats bar, call to action */
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
 
@@ -792,59 +848,85 @@ body {
   border: 0;
 }
 
-/* typed-in video numbers under the player */
+.video-title {
+  padding: 0 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+.video-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
 .video-stats {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-top: 16px;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-  color: rgba(255, 255, 255, 0.7);
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
 }
 
-.video-stats li {
+.stat-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
 }
 
-.video-stats strong,
-.yt-subs strong {
+.stat-chip strong {
   color: #fff;
   font-weight: 600;
 }
 
-.yt-subs {
-  margin-left: 10px;
-  padding-left: 12px;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  white-space: nowrap;
+.stat-chip--subs {
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.creatives-video figcaption {
-  margin-top: 14px;
-  line-height: 2;
+.video-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
   font-size: 0.9rem;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-/* "YouTube" as a small white button inside the caption */
-.creatives-video figcaption .yt-btn {
+/* "YouTube" as a white button */
+.yt-btn {
   display: inline-block;
-  margin-left: 4px;
-  padding: 2px 12px;
+  padding: 7px 18px;
+  border-radius: 9px;
   background: #fff;
   color: #000;
   font-weight: 600;
-  text-decoration: none;
   letter-spacing: 1px;
+  text-decoration: none;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.creatives-video figcaption .yt-btn:hover {
+.yt-btn:hover {
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
 }
@@ -881,7 +963,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-chip {
+  .brand-chip,
+  .doodle {
     animation: none;
   }
 }
