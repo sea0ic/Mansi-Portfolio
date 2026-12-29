@@ -2,8 +2,8 @@
 // (techPro.html) on this same site, so SEA stays current without edits here.
 //
 // How "latest" is decided:
-// - new projects are added at the END of the grid in techPro.html (the page
-//   itself says "ADD MORE PROJECTS - Just copy grid-item block" at the end);
+// - techPro.html lists projects newest first: new ones are added at the TOP
+//   of the grid (the page has an "ADD NEW TECH PROJECTS HERE" note there);
 // - only items whose data-project link points into techProjects/ count, so
 //   placeholders that link elsewhere are skipped;
 // - anything inside an HTML comment <!-- ... --> is ignored.
@@ -44,7 +44,7 @@ export function parseLatestTechProject(html, baseUrl) {
     })
     .filter((p) => p.title && /^(\.\/|\/)?techProjects\//.test(p.link));
 
-  const latest = projects.at(-1);
+  const latest = projects[0];
   if (!latest) return null;
   return {
     title: latest.title,

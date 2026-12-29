@@ -99,7 +99,7 @@ export const profile: SeaProfile = {
   ],
 
   highlights: [
-    "Works as an AI developer intern.",
+    "Artificial Intelligence Engineer Intern at AI TopTrends, Surabaya, since September 2023.",
     "Builds technical projects spanning database design, AI product strategy, and web development.",
     "Recipient of the fully funded KNB Scholarship from the Government of Indonesia.",
     "Creates tech and educational content on scholarships, opportunities, and volunteering.",

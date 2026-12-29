@@ -881,6 +881,18 @@ body {
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* small duration tag beside a milestone date, e.g. "1 yr" */
+.item-duration {
+  margin-left: 6px;
+  padding-left: 7px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
 .item-dot {
   width: 18px;
   height: 18px;

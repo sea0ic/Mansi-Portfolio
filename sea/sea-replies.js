@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=4";
+import { profile } from "./profile.js?v=5";
 
 const L = profile.links;
 const F = profile.faqs;
@@ -57,7 +57,7 @@ const rules = [
       /\b(what('s| is| has)? (she|mansi) (been )?(working on|building))\b/.test(q),
     reply: () => ({
       paragraphs: [
-        "I couldn't load her newest project just now, but her Tech Projects page always has the full list, with the most recent at the end.",
+        "I couldn't load her newest project just now, but her Tech Projects page always has the full list, with the most recent first.",
       ],
       links: [L.techProjectsPage],
     }),

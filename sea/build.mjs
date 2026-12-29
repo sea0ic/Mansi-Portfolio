@@ -111,10 +111,11 @@ if (!latest) {
   for (const re of banned) if (re.test(text)) fail(`latest-project reply matches banned pattern ${re}`);
   console.log(`✓ latest tech project: "${latest.title}" -> ${rel}`);
 }
-const fixture = `<div class="grid-item" data-project="techProjects/a.html"><h3>A</h3><p>first.</p></div>
-  <div class="grid-item" data-project="techProjects/b.html"><h3>B &amp; C</h3><p> second one.</p></div>
+// newest first: a commented-out item and a placeholder linking elsewhere come before the real latest
+const fixture = `<!-- <div class="grid-item" data-project="techProjects/hidden.html"><h3>Hidden</h3></div> -->
   <div class="grid-item" data-project="socialProjects/x.html"><h3>Placeholder</h3></div>
-  <!-- <div class="grid-item" data-project="techProjects/hidden.html"><h3>Hidden</h3></div> -->`;
+  <div class="grid-item" data-project="techProjects/b.html"><h3>B &amp; C</h3><p> second one.</p></div>
+  <div class="grid-item" data-project="techProjects/a.html"><h3>A</h3><p>first.</p></div>`;
 const f = parseLatestTechProject(fixture, "https://example.test/techPro.html");
 if (f?.title !== "B & C" || !f.href.endsWith("/techProjects/b.html"))
   fail(`latest-project parser picked ${JSON.stringify(f)}; expected "B & C"`);
