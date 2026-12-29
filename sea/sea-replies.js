@@ -2,7 +2,7 @@
 // (the compiled form of profile.ts). Nothing typed here leaves the browser:
 // no network requests, no storage, no form submission.
 
-import { profile } from "./profile.js?v=12";
+import { profile } from "./profile.js?v=13";
 
 const L = profile.links;
 const F = profile.faqs;

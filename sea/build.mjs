@@ -45,8 +45,13 @@ const indexHtml = readFileSync(join(site, "index.html"), "utf8");
 const linkExists = (href) => {
   if (/^https:\/\/www\.youtube\.com\/@seaci(\/videos)?$/.test(href)) return true;
   if (/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(href)) return true;
-  if (href.startsWith("#")) return indexHtml.includes(`id="${href.slice(1)}"`);
-  return existsSync(join(site, href));
+  if (/^https?:/.test(href)) return false;
+  const [path = "", hash] = href.split("#");
+  const file = path.replace(/^\//, "") || "index.html";
+  const pageOk = path === "" || existsSync(join(site, file)) || existsSync(join(site, file + ".html"));
+  if (!pageOk) return false;
+  if (hash) return indexHtml.includes(`id="${hash}"`);
+  return true;
 };
 
 const expected = {

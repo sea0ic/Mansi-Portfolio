@@ -162,17 +162,17 @@ export const profile: SeaProfile = {
   // Explicit .html paths work on any static preview; the live server's
   // .htaccess redirects them to the clean URLs.
   links: {
-    projects: { label: "Tech projects", href: "#tech" },
-    techProjects: { label: "Tech projects", href: "#tech" },
-    communityProjects: { label: "Community projects", href: "#social" },
-    techProjectsPage: { label: "All tech projects", href: "techPro.html" },
-    communityProjectsPage: { label: "All community projects", href: "socialPro.html" },
-    about: { label: "About", href: "#about" },
-    milestones: { label: "Milestones", href: "#milestones" },
-    creatives: { label: "Creatives", href: "#creatives" },
-    partnership: { label: "Brand collaborations", href: "brand-collaboration.html" },
-    contact: { label: "Contact section", href: "#contact" },
-    consultation: { label: "Consultation page", href: "scholarship/consultation.html" },
+    projects: { label: "Tech projects", href: "/#tech" },
+    techProjects: { label: "Tech projects", href: "/#tech" },
+    communityProjects: { label: "Community projects", href: "/#social" },
+    techProjectsPage: { label: "All tech projects", href: "/techPro.html" },
+    communityProjectsPage: { label: "All community projects", href: "/socialPro.html" },
+    about: { label: "About", href: "/#about" },
+    milestones: { label: "Milestones", href: "/#milestones" },
+    creatives: { label: "Creatives", href: "/#creatives" },
+    partnership: { label: "Brand collaborations", href: "/brand-collaboration.html" },
+    contact: { label: "Contact section", href: "/#contact" },
+    consultation: { label: "Consultation page", href: "/scholarship/consultation.html" },
   },
 
   faqs: {

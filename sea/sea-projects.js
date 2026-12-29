@@ -11,7 +11,7 @@
 // This only reads a public page of this site. It sends nothing about the
 // visitor and stores nothing.
 
-export const TECH_PROJECTS_PAGE = "techPro.html";
+export const TECH_PROJECTS_PAGE = "/techPro.html";
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " " };
 

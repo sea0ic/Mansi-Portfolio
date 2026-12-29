@@ -2,8 +2,8 @@
 // Replies are local and rule-based (see sea-replies.js). Nothing the visitor
 // types is stored, sent over the network, or submitted anywhere.
 
-import { getReply, latestProjectReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=12";
-import { loadLatestTechProject } from "./sea-projects.js?v=7";
+import { getReply, latestProjectReply, greeting, suggestedQuestions, widgetTitle } from "./sea-replies.js?v=13";
+import { loadLatestTechProject } from "./sea-projects.js?v=8";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -320,17 +320,21 @@ function init() {
     ui.input.value = "";
   });
 
-  // In-page section links scroll like the site's own nav (offset for the
-  // fixed navbar). On small screens the panel closes so the section is visible.
+  // Section links on this page scroll smoothly (offset for the fixed nav).
+  // Links to another page just open that page. On small screens the panel
+  // closes so the section is visible.
   ui.log.addEventListener("click", (event) => {
     const link = event.target.closest("a.sea-link");
-    const href = link?.getAttribute("href") ?? "";
-    if (!href.startsWith("#")) return;
-    const target = document.querySelector(href);
+    if (!link) return;
+    const url = new URL(link.getAttribute("href"), location.href);
+    const norm = (p) => p.replace(/index\.html$/, "").replace(/\/+$/, "") || "/";
+    const samePage = url.origin === location.origin && norm(url.pathname) === norm(location.pathname);
+    const target = url.hash && samePage ? document.querySelector(url.hash) : null;
     if (!target) return;
     event.preventDefault();
-    const navH = document.querySelector(".navbar")?.offsetHeight ?? 0;
-    window.scrollTo({ top: target.offsetTop - navH, behavior: reduceMotion ? "auto" : "smooth" });
+    const navH = document.querySelector(".navbar, .top-nav")?.offsetHeight ?? 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
     if (window.innerWidth <= 768) close({ returnFocus: false });
   });
 }
