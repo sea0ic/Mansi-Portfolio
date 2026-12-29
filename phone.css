@@ -711,7 +711,7 @@ body {
 .brand-cloud {
   list-style: none;
   position: relative;
-  height: 320px;
+  height: 360px;
 }
 
 .brand-chip {
@@ -747,6 +747,7 @@ body {
 .brand-chip--logo {
   padding: 0;
   overflow: hidden;
+  border-radius: 14px;
   border-color: rgba(255, 255, 255, 0.18);
 }
 
@@ -760,9 +761,10 @@ body {
   width: auto;
 }
 
-.brand-chip--1 { top: 6%;  left: 2%;  --tilt: -6deg; --float: 6.5s; }
-.brand-chip--2 { top: 38%; right: 2%; --tilt: 5deg;  --float: 7.5s; --delay: -2s; }
-.brand-chip--3 { top: 70%; left: 12%; --tilt: -2deg; --float: 5.5s; --delay: -4s; }
+.brand-chip--1 { top: 2%;  left: 2%;   --tilt: -6deg; --float: 6.5s; }
+.brand-chip--2 { top: 26%; right: 2%;  --tilt: 5deg;  --float: 7.5s; --delay: -2s; }
+.brand-chip--3 { top: 52%; left: 10%;  --tilt: -3deg; --float: 5.5s; --delay: -4s; }
+.brand-chip--4 { top: 76%; right: 12%; --tilt: 4deg;  --float: 7s;   --delay: -1s; }
 
 @keyframes brand-float {
   from { transform: translateY(0) rotate(var(--tilt, 0deg)); }
@@ -826,7 +828,7 @@ body {
   }
 
   .brand-cloud {
-    height: 230px;
+    height: 270px;
   }
 
   .brand-chip {
@@ -838,7 +840,11 @@ body {
   }
 
   .brand-logo {
-    height: 44px;
+    height: 42px;
+  }
+
+  .brand-chip--logo {
+    border-radius: 11px;
   }
 }
 

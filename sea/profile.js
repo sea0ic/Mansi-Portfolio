@@ -117,7 +117,7 @@ export const profile             = {
     "Researching scholarship and volunteering opportunities",
   ],
 
-  brandsWorkedWith: ["Hostinger", "superprofile.bio", "AI Tutor Santa"],
+  brandsWorkedWith: ["Hostinger", "superprofile.bio", "Socra AI", "eutrain"],
 
   collaboration: {
     openTo:
